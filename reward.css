@@ -35,7 +35,6 @@
 .reward-actions button{border-bottom:1px solid currentColor;padding:.4em 0}
 .reward-actions button:hover{color:var(--yellow)}
 .reward-note{font-size:clamp(11px,.92vw,16px);font-weight:650;line-height:1.55;margin-top:1.3em}
-#reward footer{margin-top:clamp(30px,5vw,76px)}
 .trace-to-medal{
  margin:.32em 0 0 auto;width:max-content;border-bottom:1px solid currentColor;
  font-size:clamp(12px,1vw,17px);font-weight:900;color:#72234f;

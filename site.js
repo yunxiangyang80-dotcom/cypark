@@ -16,9 +16,74 @@ const posterBackgrounds=['#f2e824','#795a9c','#c23e2d','#cab7d4','#dc669b','#e78
 function detailArt(index){
  if(index===7)return art(index)
  const name=stations[index].name
- const path=index===0?'assets/banana-motion-poster':'assets/station'+(index+1)+'-motion-poster'
- if(reduce)return '<img src="'+path+'.png" alt="'+name+'">'
- return '<img class="poster-motion" alt="'+name+'的角色动画" src="'+path+'-lite.webp" fetchpriority="high" decoding="async">'
+ const banana=index===0
+ const fallback=banana&&!reduce?'<img class="detail-loop" src="assets/detail1-loop.webp" alt="" aria-hidden="true">':''
+ return '<div class="detail-media'+(banana&&!reduce?' detail-banana':'')+'">'+
+  '<img class="detail-base" src="'+(banana&&!reduce?still(index):'assets/detail'+(index+1)+'.webp')+'" alt="'+name+'">'+fallback+
+  '<video aria-hidden="true" loop muted playsinline preload="none"></video>'+
+  '<button class="detail-play btn black" type="button"'+(reduce?'':' hidden')+'>播放动画</button>'+
+  '</div>'
+}
+function playDetail(index){
+ const player=content.querySelector('.detail-media')
+ if(!player)return
+ const media=player.querySelector('video')
+ const button=player.querySelector('button')
+ const thumbnail=player.querySelector('.detail-loop')
+ const source='assets/detail'+(index+1)
+ let useOriginal=false, hasLoop=false, autoBlocked=false
+
+ function showVideo(){
+  if(!player.isConnected || media.paused || media.readyState<2)return
+  player.classList.add('is-playing')
+  button.hidden=true
+ }
+ media.addEventListener('playing',()=>{
+  if(media.requestVideoFrameCallback)media.requestVideoFrameCallback(showVideo)
+  else showVideo()
+ })
+ function handleFailure(event){
+  if(!player.isConnected || event?.name==='AbortError')return
+  autoBlocked=true
+  if(media.error){
+   useOriginal=true
+   player.classList.remove('is-playing')
+  }
+  if(!hasLoop){
+   button.textContent=useOriginal?'重试播放':'播放动画'
+   button.hidden=false
+  }
+ }
+ if(thumbnail){
+  const reveal=()=>{
+   if(!thumbnail.naturalWidth || !thumbnail.isConnected)return
+   hasLoop=true
+   player.classList.add('has-loop')
+   button.hidden=true
+  }
+  thumbnail.addEventListener('load',reveal,{once:true})
+  thumbnail.addEventListener('error',()=>{
+   player.classList.add('has-no-loop')
+   player.querySelector('.detail-base').src=source+'.webp'
+   if(autoBlocked)button.hidden=false
+  },{once:true})
+  if(thumbnail.complete)reveal()
+ }
+ function start(){
+  media.defaultMuted=true
+  media.muted=true
+  const original=index===0?'banana-motion-poster':'station'+(index+1)+'-motion-poster'
+  const url=useOriginal?'assets/'+original+'.mp4':source+'.mp4'
+  if(media.getAttribute('src')!==url)media.src=url
+  media.play().catch(handleFailure)
+ }
+ // Call play during the IP click. The animated banana image remains visible until a video frame is presented.
+ media.addEventListener('error',handleFailure)
+ media.addEventListener('waiting',()=>{
+  if(hasLoop)player.classList.remove('is-playing')
+ })
+ button.onclick=start
+ if(!reduce)start()
 }
 const label=i=>i===7?'<h3>谁拖谁啊</h3>':'<img class="tagline" src="'+tag(i)+'" alt="'+stations[i].name+'">'
 const skin=(el,s)=>{el.style.setProperty('--shade',s.bg);el.style.setProperty('--text',s.ink)}
@@ -68,10 +133,20 @@ const watch=new IntersectionObserver(items=>items.forEach(({target,isIntersectin
  if(isIntersecting)target.classList.add('visible')
 }),{threshold:.08})
 all('.spread').forEach(x=>watch.observe(x))
+const hoverTimers=new WeakMap()
 function activate(el,on){
  const i=Number(el.dataset.go)
  el.classList.toggle('active',on)
- if(!reduce)el.firstElementChild.src=on||$('#party').getAttribute('aria-pressed')==='true'?motion(i):still(i)
+ clearTimeout(hoverTimers.get(el))
+ if(reduce || $('#party').getAttribute('aria-pressed')==='true')return
+ const image=el.firstElementChild
+ if(!on){
+  if(image.getAttribute('src')!==still(i))image.src=still(i)
+  return
+ }
+ hoverTimers.set(el,setTimeout(()=>{
+  if(!dialog.open && !film.open && !$('#poster').inert)image.src=motion(i)
+ },160))
 }
 stations.forEach((s,i)=>{
  if(i<7){
@@ -135,15 +210,7 @@ function openPage(to){
  const i=Number(to),s=stations[i],done=visits.includes(i)
  skin(dialog,{bg:posterBackgrounds[i]||s.bg,ink:s.ink})
  content.innerHTML='<div class="split"><div class="bigArt'+(i===7?' animate':'')+'">'+detailArt(i)+'</div><div><div class="where">STATION '+num(i)+'　/　'+s.place+'</div>'+label(i)+'<h3>'+s.quote+'</h3><p>'+s.task+'　·　'+s.body+'</p><div class="actions">'+(done?'<button class="btn black" data-go="medal">✓ 已盖章　查看奖牌</button><button id="undo">撤销本次打卡</button>':'<button id="stamp" class="btn black">我已在现场完成，盖章！</button>')+'</div>'+(done?trackLink:'')+record+'</div></div>'
- const animated=content.querySelector('.poster-motion')
- if(animated){
-  const path=i===0?'assets/banana-motion-poster':'assets/station'+(i+1)+'-motion-poster'
-  // Preserve the original MP4 as a compatibility fallback for browsers without animated WebP.
-  animated.addEventListener('error',()=>{
-   if(!animated.isConnected)return
-   const fallback=document.createElement('video');fallback.muted=true;fallback.loop=true;fallback.autoplay=true;fallback.playsInline=true;fallback.poster=path+'.png';fallback.src=path+'.mp4';fallback.setAttribute('aria-label',s.name+'的角色动画');animated.replaceWith(fallback);fallback.play().catch(()=>{})
-  },{once:true})
- }
+ playDetail(i)
  if(done)$('#undo').onclick=()=>{visits=visits.filter(a=>a!==i);save();openPage(to)}
  else $('#stamp').onclick=()=>{visits.push(i);save();openPage(to);showStamp(i)}
  }

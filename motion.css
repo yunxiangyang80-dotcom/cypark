@@ -75,3 +75,9 @@
  #poster .ip.active{transform:none}
  .ticker-track{animation:none}
 }
+
+/* Immediate zero-download response: only active while a real motion loop is warming. */
+@media (prefers-reduced-motion:no-preference){
+ #poster .ip.hero-warming .art{animation:ip-warm-bounce .72s cubic-bezier(.3,.02,.35,1) infinite;transform-origin:50% 87%}
+ @keyframes ip-warm-bounce{0%,100%{transform:translateY(0) scale(1,1)}26%{transform:translateY(2%) scale(1.045,.95)}56%{transform:translateY(-8%) rotate(-2deg) scale(.98,1.05)}82%{transform:translateY(0) scale(1.035,.97)}}
+}

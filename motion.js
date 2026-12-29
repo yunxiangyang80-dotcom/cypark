@@ -29,10 +29,11 @@ party.onclick=()=>{
  party.setAttribute('aria-pressed',String(on))
  home.classList.toggle('party',on)
  all('.ip').forEach((el,i)=>{
-  el.firstElementChild.src=on?motion(i):still(i)
+  setHeroMotion(el,on)
   fx(el.firstElementChild,[{scale:1},{scale:1.13,rotate:(i%2?6:-6)+'deg',offset:.42},{scale:1,rotate:'0deg'}],{duration:480,delay:i*55})
  })
  if(on)burst(home,home.clientWidth*.49,home.clientHeight*.54)
+ else startHeroBanana()
 }
 let mx=0,my=0,frame=0
 const stickers=all('.ip'),headline=$('#poster h1')
@@ -70,11 +71,11 @@ function renderOpening(progress){
   if(pushing){
    stickers.forEach((sticker,i)=>{
     sticker.classList.remove('active')
-    sticker.firstElementChild.src=still(i)
+    setHeroMotion(sticker,false)
    })
   }else if(party.getAttribute('aria-pressed')==='true'){
-   stickers.forEach((sticker,i)=>sticker.firstElementChild.src=motion(i))
-  }
+   stickers.forEach(sticker=>setHeroMotion(sticker,true))
+  }else startHeroBanana()
  }
  stickers.forEach((sticker,i)=>{
   const [x,y,angle]=shifts[i]

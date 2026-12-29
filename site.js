@@ -128,7 +128,7 @@ function enterFilm(){
  filmPlay()
 }
 function exitFilm(){if(film.open)film.close()}
-film.onclose=()=>{video.pause();soundStart.hidden=true;if(video.readyState<3){video.removeAttribute('src');video.load()}lock();$('#poster').classList.add('arrive');try{sessionStorage.setItem('market-watched','yes')}catch{}}
+film.onclose=()=>{video.pause();soundStart.hidden=true;if(video.readyState<3){video.removeAttribute('src');video.load()}lock();$('#poster').classList.add('arrive');try{sessionStorage.setItem('market-watched','yes')}catch{};startHeroBanana()}
 function toggle(){if(video.paused)filmPlay();else video.pause()}
 $('#pause').onclick=toggle;video.onclick=toggle;soundStart.onclick=filmPlay
 video.onplay=()=>{$('#pause').textContent='Ⅱ　暂停';soundStart.hidden=true}
@@ -143,20 +143,46 @@ const watch=new IntersectionObserver(items=>items.forEach(({target,isIntersectin
  if(isIntersecting)target.classList.add('visible')
 }),{threshold:.08})
 all('.spread').forEach(x=>watch.observe(x))
-const hoverTimers=new WeakMap()
+// Keep the still image visible while the real animation downloads, and respond immediately in CSS.
+const heroCache=new Map(),heroState=new WeakMap()
+const quickMotion=i=>'assets/play'+(i+1)+'-instant.webp'
+function warmHero(url,priority='low'){
+ let entry=heroCache.get(url)
+ if(entry){if(priority==='high')entry.image.fetchPriority='high';return entry.ready}
+ const image=new Image();image.fetchPriority=priority
+ const ready=new Promise((resolve,reject)=>{
+  image.onload=()=>resolve(url)
+  image.onerror=()=>{heroCache.delete(url);reject(new Error('Animation unavailable'))}
+ })
+ heroCache.set(url,{image,ready});image.src=url;return ready
+}
+function setHeroMotion(el,on,upgrade=false){
+ const i=Number(el.dataset.go),image=el.firstElementChild
+ const previous=heroState.get(el);if(previous?.timer)clearTimeout(previous.timer)
+ const state={on,timer:null};heroState.set(el,state)
+ if(!on||reduce){el.classList.remove('hero-warming');if(image.getAttribute('src')!==still(i))image.src=still(i);return}
+ const valid=()=>heroState.get(el)===state&&el.isConnected&&!$('#poster').inert
+ // The original still is animated locally while the small loop is being decoded.
+ el.classList.add('hero-warming')
+ warmHero(quickMotion(i),'high').catch(()=>warmHero(motion(i),'high')).then(url=>{
+  if(!valid())return
+  image.src=url;el.classList.remove('hero-warming')
+  // Long individual hover gets the sharper animation after the quick preview, never all seven at once.
+  if(upgrade&&url!==motion(i))state.timer=setTimeout(()=>{
+   if(!valid())return
+   warmHero(motion(i),'low').then(hq=>{if(valid())image.src=hq}).catch(()=>{})
+  },1100)
+ }).catch(()=>{})
+}
+function startHeroBanana(){
+ const el=$('#poster .i1');if(!el||reduce||film.open||dialog.open||$('#poster').inert)return
+ if($('#party').getAttribute('aria-pressed')!=='true')setHeroMotion(el,true)
+}
 function activate(el,on){
- const i=Number(el.dataset.go)
  el.classList.toggle('active',on)
- clearTimeout(hoverTimers.get(el))
- if(reduce || $('#party').getAttribute('aria-pressed')==='true')return
- const image=el.firstElementChild
- if(!on){
-  if(image.getAttribute('src')!==still(i))image.src=still(i)
-  return
- }
- hoverTimers.set(el,setTimeout(()=>{
-  if(!dialog.open && !film.open && !$('#poster').inert)image.src=motion(i)
- },160))
+ if(reduce||$('#party').getAttribute('aria-pressed')==='true')return
+ const visible=!dialog.open&&!film.open&&!$('#poster').inert
+ setHeroMotion(el,(on||el.dataset.go==='0')&&visible,on)
 }
 stations.forEach((s,i)=>{
  if(i<7){
@@ -169,6 +195,12 @@ stations.forEach((s,i)=>{
  $('#poster').append(el)
  }
 })
+// Start the banana first; warm the rest in the background, including while the opening film is on screen.
+if(!reduce){
+ warmHero(quickMotion(0),'high').catch(()=>{})
+ setTimeout(()=>{for(let i=1;i<7;i++)warmHero(quickMotion(i),'low').catch(()=>{})},120)
+ requestAnimationFrame(startHeroBanana)
+}
 const colors=['#fdea26','#ef8722','#69ba70','#fd76aa','#fff183','#fc674a','#60b7f4','#d29ae6']
 function medal(order){
  const coords=order.map(i=>stations[i].pt)
@@ -228,7 +260,7 @@ function openPage(to){
 }
 dialog.onclose=()=>{
  if(dialogMedalViewer){dialogMedalViewer.dispose();dialogMedalViewer=null}
- content.innerHTML='';lock()
+ content.innerHTML='';lock();startHeroBanana()
 }
 dialog.onclick=e=>{if(e.target===dialog)dialog.close()}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)openPage(b.dataset.go)})

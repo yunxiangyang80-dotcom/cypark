@@ -1,0 +1,77 @@
+/* Stage and interactive stickers */
+.opening{height:136svh;min-height:660px}
+#home{position:sticky;top:0;background:var(--pink);transition:background .38s}
+#home::after{content:"";position:absolute;inset:-72%;z-index:-1;background:repeating-conic-gradient(from 6deg,#fff1ad 0 8deg,transparent 8deg 20deg);opacity:0;transform:rotate(var(--tilt,0deg));transition:opacity .42s}
+#home.party{background:#e25994}
+#home.party::after{opacity:.27;animation:rays 52s linear infinite}
+@keyframes rays{to{rotate:1turn}}
+#poster .ip,#poster h1{transition:translate .23s ease-out,rotate .3s ease-out,transform .28s cubic-bezier(.15,.91,.35,1.51)}
+#poster .ip.active{transform:scale(1.115) rotate(-2deg)}
+#poster .ip.active .tag{box-shadow:0 0 0 2px var(--milk),4px 5px 0 2px var(--ink)}
+#party{gap:10px}
+#party span{display:block;width:4.15em;border-radius:8em;background:#211a24;border:2px solid #201722;padding:2px}
+#party i{display:grid;place-items:center;font-style:normal;width:1.55em;height:1.55em;border-radius:50%;background:#fffaf1;color:#141217;transition:transform .32s cubic-bezier(.17,.95,.4,1.48)}
+#party[aria-pressed=true] span{background:var(--yellow)}
+#party[aria-pressed=true] i{background:var(--pink);color:white;transform:translateX(121%) rotate(180deg)}
+.cursorTag{position:fixed;top:0;left:0;background:var(--yellow);padding:.5em 1em;color:var(--ink);font-weight:900;font-size:14px;z-index:60;pointer-events:none;border-radius:60px;border:2px solid var(--ink);box-shadow:2px 3px 0 var(--ink)}
+.cursorTag:empty{display:none}
+.bit{position:absolute;display:block;width:12px;height:7px;z-index:15;pointer-events:none;outline:1px solid var(--ink)}
+.ticker{position:relative;overflow:hidden;z-index:5;pointer-events:auto;background:var(--yellow);color:var(--ink);border-block:3px solid;margin:-1px 0}
+.ticker-track{display:flex;width:max-content;align-items:center;padding:.5em 0;animation:ticker 47s linear infinite;font-size:clamp(23px,2.4vw,47px);font-weight:1000;font-style:italic;letter-spacing:-.04em}
+.ticker-track span{display:flex;align-items:center;gap:1em;padding-right:1em}
+.ticker-track svg{width:1em;height:1em;color:var(--pink)}
+.ticker-track span:nth-child(even) svg{color:var(--blue)}
+.ticker:hover .ticker-track{animation-play-state:paused}
+@keyframes ticker{to{transform:translateX(-50%)}}
+.spread{position:relative}
+#about{transition:background .5s}
+#about.peeled{background:#724b99}
+#about .peel:before{inset:-6% 3% 1%;transform:translateY(var(--offset,0px)) rotate(var(--spin,0deg));border-radius:55% 40% 50% 40%;transition:border-radius .5s,background .5s}
+#about .open:before{border-radius:50%;background:repeating-conic-gradient(#f87db1 0deg 10deg,#d34c8c 10deg 20deg);animation:rays 32s linear infinite}
+.peel{isolation:isolate;user-select:none}
+#tear{cursor:grab;touch-action:pan-y;top:79%;rotate:0deg;transition:translate .4s,rotate .5s,transform .6s cubic-bezier(.13,.96,.29,1.2)}
+#tear:after{position:absolute;content:"";right:0;top:0;height:100%;width:var(--fold,10%);background:linear-gradient(to bottom right,#c6b7cd,#fff4fe 65%);clip-path:polygon(0 0,100% 0,100% 100%);transition:width .24s}
+#tear:hover:after{width:var(--fold,17%)}
+#tear[aria-pressed=true]{transform:translate(-104%,-280%) rotate(-12deg) scale(.5)}
+#tear[aria-pressed=true]:after{display:none}
+#tear.pulling,#tear.pulling:after{transition:none;cursor:grabbing}
+.peel strong{top:78%;scale:.68;opacity:0}
+.peel.open strong{top:85%;scale:1;opacity:1}
+#about .copy{position:relative;z-index:3}
+#about .shear{transition:transform .6s}
+.peeled .shear{transform:rotate(4deg) translateY(-8%);box-shadow:4px 5px 0 var(--ink)}
+.bigArt{position:relative}
+.inkStamp{position:absolute;right:3%;bottom:3%;transform:rotate(-13deg);display:grid;place-content:center;text-align:center;line-height:1.15;background:var(--yellow);border-radius:50%;aspect-ratio:1;width:7em;font-size:clamp(14px,1.3vw,23px);font-weight:1000;color:var(--ink);border:.17em solid;box-shadow:inset 0 0 0 .24em var(--yellow),inset 0 0 0 .34em var(--ink),3px 4px 0 var(--ink);animation:stamp .39s cubic-bezier(.15,.9,.42,1.28)}
+.inkStamp b{font-size:2.35em}
+@keyframes stamp{from{scale:2.2;opacity:0;rotate:18deg}65%{scale:.91}to{scale:1;opacity:1}}
+@media(prefers-reduced-motion:no-preference){
+ .btn,.line,.turn button{transition:translate .2s ease-out,background .2s,transform .2s}
+ #experience[open]{animation:openSpot .42s cubic-bezier(.25,.85,.3,1)}
+ #experience[open]::backdrop{animation:appear .32s}
+ #content .split>div:last-child{animation:slideText .3s ease-out}
+ @keyframes openSpot{from{clip-path:circle(0% at var(--origin-x,50%) var(--origin-y,50%))}to{clip-path:circle(149% at var(--origin-x,50%) var(--origin-y,50%))}}
+ @keyframes appear{from{opacity:0}}
+ @keyframes slideText{from{opacity:0;translate:0 12px}}
+}
+@media(max-aspect-ratio:6/5){
+ #poster .i5{z-index:9;--u:11%}
+ #poster .i7{--w:39%;--y:45%}
+ #poster .i7.active{z-index:8}
+ #poster .ip.active{transform:scale(1.05) rotate(-1deg)}
+ #poster .ip.active .tag{transform:rotate(-3deg) scale(1.04)}
+}
+@media(max-width:760px){
+ #party{gap:5px;font-size:11px}#party span{width:3.85em}#party[aria-pressed=true] i{transform:translateX(98%) rotate(180deg)}
+ .edge{font-size:11px;gap:3px}
+ #tear{font-size:8.5vw}
+ .peel.open strong{top:87%}
+ #tear[aria-pressed=true]{transform:translate(-98%,-251%) rotate(-14deg) scale(.48)}
+ .inkStamp{font-size:12px;right:10%}
+}
+@media(max-width:360px){.edge svg{display:none}.edge button,.edge a{font-size:10px}}
+@media(prefers-reduced-motion:reduce){
+ .opening{height:auto;min-height:auto}
+ #home{position:relative}
+ #poster .ip.active{transform:none}
+ .ticker-track{animation:none}
+}

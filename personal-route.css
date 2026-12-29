@@ -1,0 +1,156 @@
+/* Authentic project art on an inked seal, shared by the passport and check-in confirmation. */
+.ip-seal{
+ display:grid;place-items:center;position:relative;isolation:isolate;
+ width:var(--seal-size,68px);aspect-ratio:1;flex:none;
+ background:var(--seal-color);color:var(--ink);border:2px solid currentColor;border-radius:50%;
+ box-shadow:inset 0 0 0 3px var(--milk),inset 0 0 0 4px currentColor;
+}
+.ip-seal img{
+ width:81%;height:76%;object-fit:contain;pointer-events:none;
+ filter:drop-shadow(0 1px 0 #16141b5e);
+}
+.ip-seal b{font:1000 italic 1.65em/1 Arial;color:var(--seal-ink)}
+.ip-seal i{
+ position:absolute;display:grid;place-items:center;bottom:-2px;right:-2px;
+ width:31%;aspect-ratio:1;background:var(--ink);color:var(--milk);border-radius:50%;
+ font:900 italic max(9px,.59em)/1 Arial;border:1px solid var(--milk);
+}
+.inkStamp{
+ width:max-content;max-width:95%;aspect-ratio:auto;gap:.38em;justify-items:center;
+ padding:.48em .65em .46em;border-radius:12px;font-size:clamp(11px,1.1vw,18px);right:2%;
+ --seal-size:clamp(52px,6.2vw,100px);
+}
+.inkStamp .ip-seal img{height:76%}
+.inkStamp .ip-seal b{font-size:2.2em}
+.overview-route-link{
+ width:max-content;margin-top:.86em;gap:.32em;font-size:clamp(12px,1.05vw,19px);
+ border-bottom:1px solid currentColor;font-weight:900;
+}
+.overview-route-link:hover,.dialog-route-link:hover{color:#a62a68}
+.dialog-route-link{
+ display:inline-flex;width:max-content;margin-top:1em;gap:.45em;
+ border-bottom:1px solid currentColor;font-size:14px;font-weight:900;
+}
+#personal-route{
+ background:#227cc5;color:var(--milk);
+ padding:clamp(36px,4.4vw,82px) clamp(16px,5.5vw,98px) clamp(45px,7vw,120px);
+ min-height:100svh;
+}
+.personal-shell{max-width:1470px;margin-inline:auto}
+.personal-header{
+ display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;
+ gap:24px;margin-bottom:clamp(18px,2.4vw,42px);pointer-events:auto;
+}
+#personal-route-title{
+ font-size:clamp(39px,6.7vw,115px);line-height:1.14;transform:skew(-7deg);transform-origin:left;
+}
+#personal-route-title span{
+ display:inline-block;background:#f7ea28;color:var(--ink);padding:0 .14em .06em .08em;
+ transform:rotate(-5deg);margin-left:.06em;box-shadow:.05em .06em var(--ink);
+}
+.personal-header p{margin-top:1em;font-size:clamp(13px,1.27vw,21px);font-weight:800}
+.personal-modes{
+ display:flex;gap:3px;border:2px solid var(--ink);padding:3px;border-radius:40px;
+ background:var(--ink);box-shadow:3px 4px #17131c73;white-space:nowrap;
+}
+.personal-modes button{
+ border-radius:26px;padding:.63em .95em;font-size:clamp(12px,1.05vw,18px);font-weight:900;
+}
+.personal-modes button[aria-pressed=true]{background:#f7ea28;color:var(--ink)}
+.personal-modes button:not([aria-pressed=true]):hover{background:#3b3440}
+.personal-grid{
+ display:grid;grid-template-columns:1.03fr 1fr;align-items:stretch;gap:clamp(14px,2.6vw,40px);
+ color:var(--ink);
+}
+.trace-card,.passport{
+ display:flex;flex-direction:column;position:relative;min-width:0;
+ border:2px solid var(--ink);box-shadow:clamp(4px,.54vw,8px) clamp(5px,.56vw,9px) var(--ink);
+}
+.trace-card{
+ padding:clamp(14px,2.05vw,38px);
+ background:linear-gradient(90deg,#d8c9a877 1px,transparent 1px) 0 0/27px 27px,
+  linear-gradient(#d8c9a877 1px,transparent 1px) 0 0/27px 27px,#fff4df;
+}
+.trace-heading,.passport-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;border-bottom:2px solid}
+.trace-heading h3,.passport-heading h3{font-size:clamp(24px,3vw,52px);font-weight:1000;letter-spacing:-.055em;line-height:1.18;padding-bottom:.18em}
+.trace-mode{
+ color:var(--milk);background:#a62a68;font-weight:900;font-size:clamp(11px,.96vw,17px);
+ padding:.29em .58em;white-space:nowrap;transform:rotate(3deg)
+}
+.trace-map{position:relative;width:min(100%,500px);aspect-ratio:1080/950;margin:auto;isolation:isolate}
+.trace-base,.trace-pins{position:absolute;width:100%;height:100%;inset:0}
+.trace-outline,.trace-ink{fill:none;stroke-linecap:round}
+.trace-outline{stroke:var(--milk);stroke-width:26px}
+.trace-ink{stroke:#a62a68;stroke-width:15px}
+.trace-arrow{fill:none;stroke:#fff9ee;stroke-width:6px;stroke-linecap:round;stroke-linejoin:round}
+.trace-pin{
+ position:absolute;translate:-50% -50%;display:grid;place-items:center;width:clamp(30px,3vw,50px);
+ aspect-ratio:1;border:2px solid var(--ink);border-radius:50%;background:var(--milk);color:var(--ink);
+ font:1000 italic clamp(12px,1.45vw,22px)/1 Arial;box-shadow:1px 3px var(--ink);white-space:nowrap;
+}
+.trace-pin:hover,.trace-pin:focus-visible{scale:1.13;z-index:2}
+.trace-pin.is-stamped{background:var(--pin);color:var(--pin-text)}
+.trace-pin i{
+ position:absolute;right:-.7em;top:-.6em;display:none;place-items:center;
+ border:1px solid var(--milk);border-radius:50%;width:1.6em;aspect-ratio:1;
+ background:#a62a68;color:white;font-size:.62em;font-weight:900;font-style:normal;
+}
+.trace-pin.is-stamped i{display:grid}
+.trace-bottom{
+ display:flex;align-items:baseline;gap:.75em;flex-wrap:wrap;
+ font-size:clamp(12px,1.1vw,18px);border-top:2px solid;padding-top:.72em;min-height:42px;
+}
+.trace-bottom>span{font-weight:950;white-space:nowrap}
+.trace-sequence{color:#90215b;font-weight:850;overflow-wrap:anywhere}
+.passport{padding:clamp(14px,2.05vw,38px);background:#f8cfdf}
+.passport-heading{align-items:baseline}
+.passport-count{font:1000 italic clamp(25px,3.1vw,53px)/1 Arial;white-space:nowrap}
+.passport-count span{font-size:.54em}
+.passport-hint{margin-top:.75em;font-size:clamp(12px,1.1vw,18px)}
+.passport-grid{
+ display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(6px,1vw,16px);
+ margin:auto 0;padding-block:1.2em;
+}
+.passport-station{
+ display:flex;flex-direction:column;justify-content:center;align-items:center;
+ padding:.78em .1em .62em;gap:.58em;min-width:0;
+ border:1px dashed #a7597d;border-radius:8px;background:#ffe8f0;color:var(--ink);
+ font-size:clamp(11px,1vw,16px);font-weight:950;white-space:nowrap;
+ --seal-size:min(77%,85px)
+}
+.passport-station:not(.is-stamped) .ip-seal{filter:grayscale(1);opacity:.37}
+.passport-station:hover{border:1px solid var(--ink);transform:translateY(-2px);background:#fffaf1}
+.passport-station.is-stamped{border:1px solid var(--ink);background:#fff7ea;box-shadow:1px 2px var(--ink)}
+.passport-controls{display:flex;align-items:center;gap:clamp(10px,1.35vw,22px);flex-wrap:wrap}
+.passport-controls button{font-size:clamp(12px,1.05vw,17px);font-weight:900}
+.passport-controls button:disabled{opacity:.42;cursor:default;transform:none;box-shadow:none}
+.passport-controls .btn{padding:.62em .98em}
+.demo-undo,.demo-clear{border-bottom:1px solid currentColor;padding:.3em .02em}
+.trace-status{min-height:1.48em;margin-top:.55em;font-size:clamp(11px,.98vw,16px);color:#7b1649}
+#personal-route [hidden]{display:none}
+@media(prefers-reduced-motion:no-preference){
+ .trace-segment.new-segment :is(.trace-outline,.trace-ink){stroke-dasharray:1;animation:trace-ink-in .45s ease-out both}
+ .trace-segment.new-segment .trace-arrow{animation:trace-arrow-in .2s .24s ease-out both}
+ .passport-station.just-stamped .ip-seal,.trace-pin.just-stamped{animation:trace-stamp-in .38s cubic-bezier(.22,.9,.46,1.32) both}
+ @keyframes trace-ink-in{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+ @keyframes trace-arrow-in{from{opacity:0}to{opacity:1}}
+ @keyframes trace-stamp-in{from{scale:1.52;opacity:.35;rotate:-16deg}70%{scale:.93}to{scale:1;opacity:1;rotate:0deg}}
+}
+@media(max-width:860px){
+ .personal-header{align-items:start}
+ .personal-grid{grid-template-columns:minmax(0,1fr);gap:18px}
+ .trace-map{width:min(100%,420px)}
+}
+@media(max-width:590px){
+ .overview-route-link{margin:.75em auto 0;font-size:clamp(11px,3.1vw,17px)}
+ #personal-route{padding-block:24px 34px}
+ .personal-header{grid-template-columns:1fr;gap:14px}
+ .personal-header p{margin-top:.7em}
+ .personal-modes{width:max-content}
+ .passport-grid{gap:6px}
+ .passport-station{font-size:clamp(9px,2.8vw,13px);gap:.44em}
+ .trace-card,.passport{padding:12px}
+}
+@media(max-height:520px) and (orientation:landscape){
+ .overview-route-link{margin-top:.5em}
+}

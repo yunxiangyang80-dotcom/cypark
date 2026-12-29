@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ca4385">
+<title>脆皮青年的宝藏地图 · 成都此地 CyPARK</title>
+<link rel="icon" href="assets/ip1.webp">
+<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="experience.css">
+<link rel="stylesheet" href="motion.css">
+<link rel="stylesheet" href="opening.css">
+<link rel="stylesheet" href="labels.css">
+<link rel="stylesheet" href="market.css">
+<link rel="stylesheet" href="market-map.css">
+<link rel="stylesheet" href="personal-route.css">
+<link rel="stylesheet" href="reward.css">
+<script src="site.js" defer></script>
+<script src="motion.js" defer></script>
+<script src="market.js" defer></script>
+<script src="market-map.js" defer></script>
+<script src="personal-route.js" defer></script>
+<script src="medal-mesh.js" defer></script>
+<script src="route-medal.js" defer></script>
+<script src="reward.js" defer></script>
+</head>
+<body>
+<svg aria-hidden="true" width="0" height="0" style="position:absolute"><defs>
+<symbol id="spark" viewBox="0 0 64 64"><path fill="currentColor" d="M26 1h12l-2 19L50 6l8 8-14 14 19-3v13l-19-2 14 14-8 8-14-14 2 19H26l2-19-14 14-8-8 14-14-19 2V25l19 3L6 14l8-8 14 14Z"/></symbol>
+<symbol id="pin" viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" d="M12 23C8 18 3 14 3 10a9 9 0 1 1 18 0c0 4-5 8-9 13Zm0-10a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7Z"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.5" d="M2 12h19m-9-9 9 9-9 9"/></symbol>
+</defs></svg>
+<main>
+<div class="opening">
+<section id="home" aria-label="主视觉海报">
+<header>
+<div class="brand"><svg><use href="#spark"/></svg><div>此地 CyPARK<small>成都 · 青年运动市集</small></div></div>
+<nav><a href="#about">项目介绍</a><button data-go="medal">我的奖牌 <b class="count">0/8</b></button><button class="btn yellow" data-go="map"><svg><use href="#pin"/></svg>打卡地图</button></nav>
+</header>
+<div id="poster">
+<h1><img src="assets/logo.png" alt="脆皮青年的宝藏地图"></h1>
+</div>
+<div class="opening-title" aria-hidden="true">
+<div class="opening-type">
+<span>谁说</span>
+<span><b>脆皮青年</b></span>
+<span>不能运动？</span>
+</div>
+</div>
+<div class="opening-meter" aria-hidden="true"><i></i></div>
+<section class="label-scene" aria-labelledby="label-question" inert>
+  <div class="label-stage">
+    <h2 id="label-question">这些标签，<br class="label-break">你真的需要吗？</h2>
+    <img class="label-character" src="assets/ip1.webp" alt="被标签围住的香蕉角色">
+    <div class="label-cards">
+      <button class="label-card" type="button">体力差</button>
+      <button class="label-card" type="button">没搭子</button>
+      <button class="label-card" type="button">怕丢脸</button>
+      <button class="label-card" type="button">运动小白</button>
+      <button class="label-card" type="button">坚持不了</button>
+      <button class="label-card" type="button">不擅长运动</button>
+    </div>
+    <div class="label-release" aria-hidden="true"><span>脆就脆，</span><strong>动起来再说！</strong></div>
+  </div>
+  <div class="label-actions">
+    <button class="label-tear" type="button">撕开标签 <svg aria-hidden="true"><use href="#arrow"/></svg></button>
+    <small>也可以继续往下滚动</small>
+  </div>
+  <div class="label-next"><a class="btn yellow" href="#about">看看怎么开始 <svg class="down" aria-hidden="true"><use href="#arrow"/></svg></a></div>
+</section>
+<div class="edge">
+<button data-go="movie"><span class="play">▶</span> 重播宣传片</button>
+<a href="#about">向下探索 <svg class="down"><use href="#arrow"/></svg></a>
+<button id="party" aria-pressed="false">全员开动 <span><i>✦</i></span></button>
+</div>
+</section>
+</div>
+<div class="ticker" aria-hidden="true"><div class="ticker-track"></div></div>
+<section class="spread" id="about">
+<div class="kicker"><span>01 / 03　项目缘起</span><span>CHENGDU　·　CyPARK</span></div>
+<div class="spreadbody">
+<div class="copy">
+<h2>把健身房搬进<br><span class="shear">运动市集</span></h2>
+<p>觉得自己太菜、没搭子、进健身房就紧张？来成都盛乐社区的此地 CyPARK，先逛一场运动市集。</p>
+<p>我们把 HYROX 的八项挑战变成八个摊位。拎着壶铃买菜，和陌生人一起划水。跟着摊主学一招，就算迈出了第一步。</p>
+<a href="#tour" class="btn yellow">逛逛八个摊位 <svg class="down"><use href="#arrow"/></svg></a>
+</div>
+<div class="peel">
+<img src="assets/ip1.webp" alt="蕉个自己">
+<button type="button" id="tear" aria-pressed="false"><span>运动小白</span><small>向左撕开 ←</small></button>
+<strong>今天就开练！</strong>
+</div>
+</div>
+</section>
+<section id="tour" aria-label="运动市集，八站玩法">
+ <div class="market-map-start" id="market-pullback" aria-hidden="true"></div>
+ <div id="treasure-map" aria-hidden="true"></div>
+ <div class="market-stage">
+  <div class="market-front">
+  <div id="deck" aria-label="运动摊位" role="group"></div>
+  <div class="market-nav">
+   <div class="market-byline"><b>02 / 03　运动市集</b><span>下滚或左右拖动逛摊</span></div>
+   <div class="market-pager">
+    <button type="button" class="market-prev" aria-label="上一站"><svg class="back"><use href="#arrow"/></svg></button>
+    <div class="market-stops" role="group" aria-label="跳到指定站点"></div>
+    <button type="button" class="market-next" aria-label="下一站"><svg><use href="#arrow"/></svg></button>
+   </div>
+   <a href="#treasure-map">看爱心地图 <svg class="down"><use href="#arrow"/></svg></a>
+   <span class="market-status" role="status"></span>
+  </div>
+  </div>
+  <section class="market-overview" id="market-map-view" aria-labelledby="market-map-title" inert>
+   <div class="overview-layout">
+    <div class="overview-copy">
+     <div class="overview-place">成都盛乐社区 · 此地 CyPARK</div>
+     <h2 id="market-map-title">运动市集<br><span>爱心地图</span></h2>
+     <p>点一个摊位看玩法，或跟着推荐路线逛完八站。</p>
+     <button class="btn yellow" type="button" data-go="map"><svg aria-hidden="true"><use href="#pin"/></svg> 打开打卡地图</button>
+     <a class="overview-route-link" href="#personal-route" data-route-mode="demo">体验模拟打卡 <svg class="down" aria-hidden="true"><use href="#arrow"/></svg></a>
+    </div>
+    <div class="overview-sheet">
+     <div class="overview-paper">
+      <svg class="overview-area" viewBox="0 0 1080 950" aria-hidden="true"></svg>
+     </div>
+     <div class="overview-note"><span><i></i> 推荐路线</span><small>站点示意 · 位置以现场为准</small></div>
+    </div>
+   </div>
+   <div class="overview-stations" aria-label="地图上的八个运动摊位"></div>
+  </section>
+ </div>
+</section>
+<section id="personal-route" aria-labelledby="personal-route-title">
+ <div class="personal-shell">
+  <header class="personal-header">
+   <div>
+    <h2 id="personal-route-title">个人运动<span>轨迹</span></h2>
+    <p>每完成一站，就盖一枚章。地图按你的打卡顺序连线。</p>
+   </div>
+   <div class="personal-modes" role="group" aria-label="选择打卡模式">
+    <button type="button" data-route-mode="demo" aria-pressed="true">模拟打卡</button>
+    <button type="button" data-route-mode="live" aria-pressed="false">现场记录</button>
+   </div>
+  </header>
+  <div class="personal-grid">
+   <div class="trace-card">
+    <div class="trace-heading">
+     <h3>我的路线</h3>
+     <span class="trace-mode">模拟记录</span>
+    </div>
+    <div class="trace-map">
+     <svg class="trace-base" viewBox="0 0 1080 950" aria-hidden="true"></svg>
+     <div class="trace-pins" role="group" aria-label="地图站点"></div>
+    </div>
+    <div class="trace-bottom">
+     <span>打卡顺序</span>
+     <p class="trace-sequence">等待第一枚印章</p>
+    </div>
+     <a class="trace-to-medal" href="#reward">看路线变成奖牌 <svg class="down" aria-hidden="true"><use href="#arrow"/></svg></a>
+   </div>
+   <div class="passport">
+    <div class="passport-heading">
+     <h3>IP 集章册</h3>
+     <b class="passport-count" aria-label="已获印章数">0 <span>/ 8</span></b>
+    </div>
+    <p class="passport-hint">任选一站盖章，用于汇报演示。</p>
+    <div class="passport-grid" role="group" aria-label="八站印章"></div>
+    <div class="passport-controls">
+     <button class="btn black demo-play" type="button">播放示例</button>
+     <button class="demo-undo" type="button">撤销一步</button>
+     <button class="demo-clear" type="button">清空模拟</button>
+     <button class="btn black live-checkin" type="button" data-go="map" hidden>去现场打卡 <svg aria-hidden="true"><use href="#arrow"/></svg></button>
+    </div>
+    <p class="trace-status" role="status"></p>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="reward" aria-labelledby="reward-title">
+ <div class="reward-shell">
+  <div class="reward-body">
+   <div class="reward-copy">
+    <h2 id="reward-title">把路线做成<br><span>一枚奖牌</span></h2>
+    <p class="reward-intro">走过的站点连成奖牌的轮廓，每一站的印章都留在上面。</p>
+    <div class="reward-record">
+     <strong class="reward-mode">模拟记录</strong><b class="reward-count">0 / 8 站</b>
+     <p class="reward-order" aria-live="polite"></p>
+    </div>
+    <div class="reward-actions">
+     <a class="btn yellow reward-back" href="#personal-route">返回打卡轨迹 <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+     <button class="reward-example" type="button">播放示例</button>
+     <button class="reward-replay" type="button" hidden>重看成形</button>
+     <button class="reward-personal" type="button" hidden>看我的路线</button>
+    </div>
+    <p class="reward-note">集 3 章领贴纸，5 章领徽章，8 章解锁专属奖牌和礼包。</p>
+   </div>
+   <div class="reward-showcase" aria-label="立体奖牌展台"></div>
+  </div>
+  <footer><button data-go="movie">▶　重播宣传片</button><a href="#home">回到主视觉 ↑</a></footer>
+ </div>
+</section>
+</main>
+<dialog id="experience" aria-label="运动市集"><div class="panel">
+<div class="bar"><button id="return"></button><button class="close" data-go="exit" aria-label="关闭">×</button></div>
+<div id="content"></div>
+</div></dialog>
+<dialog id="film" aria-label="开场宣传片">
+<video src="assets/intro.mp4" muted playsinline preload="none"></video>
+<div class="filmbar"><button id="pause">Ⅱ　暂停</button><button id="volume">开启声音</button><button id="skip" class="btn yellow">跳过，进入海报 <svg><use href="#arrow"/></svg></button></div>
+<div id="progress"></div></dialog>
+</body>
+</html>

@@ -1,0 +1,107 @@
+#reward{
+ color:var(--milk);background:#b53778;
+ min-height:100svh;padding:clamp(26px,5vw,86px) clamp(16px,5.5vw,98px) clamp(22px,3.5vw,58px);
+}
+.reward-shell{max-width:1470px;margin-inline:auto}
+.reward-body{
+ display:grid;grid-template-columns:minmax(270px,.8fr) minmax(0,1.35fr);gap:clamp(22px,4vw,72px);
+ align-items:center;
+}
+#reward-title{
+ font-size:clamp(43px,min(6.5vw,12svh),116px);line-height:1.14;transform:skew(-7deg);
+ transform-origin:left;margin-bottom:.29em
+}
+#reward-title span{
+ display:inline-block;background:var(--yellow);color:var(--ink);padding:.02em .13em .09em .07em;
+ transform:rotate(-5deg);margin-top:.08em;box-shadow:.055em .065em var(--ink);white-space:nowrap;
+}
+.reward-intro{
+ font-size:clamp(15px,1.35vw,25px);font-weight:820;line-height:1.65;
+ max-width:24em;
+}
+.reward-record{
+ display:flex;align-items:center;gap:.6em .9em;flex-wrap:wrap;
+ margin-top:clamp(16px,2vw,35px);max-width:490px;
+ padding:.78em .86em;border:1px solid #ffecdb9e;border-left:4px solid #fff0a4;
+ background:#8b285e;font-size:clamp(12px,1.1vw,19px);
+}
+.reward-mode{background:var(--milk);color:#70234e;padding:.12em .48em;white-space:nowrap}
+.reward-count{font-style:italic;white-space:nowrap;color:#ffefad}
+.reward-order{flex:1 0 100%;font-weight:920;letter-spacing:.03em;overflow-wrap:anywhere}
+.reward-actions{display:flex;align-items:center;gap:.8em 1.15em;flex-wrap:wrap;margin-top:1.35em}
+.reward-actions .btn,.reward-actions button{font-size:clamp(12px,1.05vw,18px);font-weight:900}
+.reward-back{border:2px solid var(--ink);box-shadow:3px 4px var(--ink);padding:.64em 1em}
+.reward-back svg{rotate:-90deg}
+.reward-actions button{border-bottom:1px solid currentColor;padding:.4em 0}
+.reward-actions button:hover{color:var(--yellow)}
+.reward-note{font-size:clamp(11px,.92vw,16px);font-weight:650;line-height:1.55;margin-top:1.3em}
+#reward footer{margin-top:clamp(30px,5vw,76px)}
+.trace-to-medal{
+ margin:.32em 0 0 auto;width:max-content;border-bottom:1px solid currentColor;
+ font-size:clamp(12px,1vw,17px);font-weight:900;color:#72234f;
+}
+.trace-to-medal:hover{color:#a62a68}
+
+.route-medal-viewer{
+ position:relative;isolation:isolate;min-width:0;
+ height:clamp(360px,72svh,760px);color:#fff6e6;border:2px solid #16141b;
+ background:radial-gradient(ellipse at 48% 37%,#65404e 0,#3e2940 48%,#251927 85%);
+ box-shadow:clamp(4px,.55vw,9px) clamp(5px,.58vw,10px) #16141b;
+ overflow:hidden;
+}
+.route-medal-viewer::before,.route-medal-viewer::after{
+ position:absolute;content:"";inset:17px;pointer-events:none;border:1px solid #ffdfb944;
+}
+.route-medal-viewer::before{
+ border:0;background:
+ radial-gradient(circle,#e9bba36e 1px,transparent 1.4px) center/19px 19px,
+ radial-gradient(ellipse at center,transparent 46%,#d3a3aa59 46.3% 46.55%,transparent 46.81%);
+ mask-image:radial-gradient(ellipse,#0000 27%,#000 66%,#0000 88%);
+}
+.route-medal-viewer canvas{
+ position:absolute;inset:0;display:block;width:100%;height:calc(100% - 61px);
+ touch-action:pan-y;outline-offset:-5px;
+}
+.route-medal-viewer canvas[tabindex="0"]{touch-action:none;cursor:grab}
+.route-medal-viewer canvas.is-dragging{cursor:grabbing}
+.route-medal-viewer canvas:focus-visible{outline:2px dashed #f9ed28}
+.medal-empty{
+ position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:.7em;
+ color:#ffefd8;font-size:clamp(16px,2vw,30px);font-weight:950;pointer-events:none
+}
+.route-medal-viewer .medal-empty svg{
+ color:#fac968;width:2.6em;height:2.6em;rotate:-12deg;opacity:.8;transform:none
+}
+.medal-controls{
+ position:absolute;z-index:1;inset:auto 17px 17px 17px;display:flex;
+ align-items:center;gap:.55em .75em;padding:.55em .75em;background:#211823;color:var(--milk);
+ font-size:clamp(12px,1.11vw,17px);font-weight:800;
+}
+.medal-angle{
+ display:grid;place-items:center;background:#f9d580;color:#211823;
+ min-width:3.6em;padding:.16em .52em;white-space:nowrap
+}
+.medal-gesture{margin-right:auto;white-space:nowrap}
+.medal-controls button{border:1px solid #e5bcb886;border-radius:30px;padding:.3em .75em;white-space:nowrap}
+.medal-controls button:hover{color:#211823;background:#f9d580}
+#reward [hidden],.route-medal-viewer [hidden]{display:none}
+.myMedal .route-medal-viewer{height:clamp(285px,49svh,520px)}
+@media(max-width:840px){
+ .reward-body{grid-template-columns:1fr}
+ .route-medal-viewer{height:clamp(345px,65svh,590px)}
+ #reward-title{font-size:clamp(40px,10vw,79px)}
+ #reward-title br{display:none}
+ .reward-intro{margin-top:.65em}
+}
+@media(max-width:480px){
+ #reward-title{font-size:clamp(31px,8.5vw,44px)}
+ .reward-body{gap:20px}
+ .route-medal-viewer{height:min(110vw,485px)}
+ .medal-controls{inset-inline:8px;bottom:8px;padding:.5em .42em;gap:.45em}
+ .route-medal-viewer::after{inset:8px}
+ .route-medal-viewer canvas{height:calc(100% - 48px)}
+ .myMedal .route-medal-viewer{height:clamp(250px,40svh,445px)}
+}
+@media(max-height:520px) and (orientation:landscape){
+ .route-medal-viewer{height:clamp(300px,83svh,390px)}
+}

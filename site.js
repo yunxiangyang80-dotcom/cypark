@@ -9,7 +9,7 @@ const stations=[
  ['滚轮二重奏','L1 · 环形步道','双人推滚轮','滚轮的重量刚好，刚好需要你和一个新朋友。','找个新搭子，两人各站一侧，商量好一个口令。一起发力，把大滚轮沿着标线推向终点。',[845,455],'#217cc6'],
  ['谁拖谁啊','L4 · 圆形树池旁','拉轮胎','生活拖了我那么多年，这二十米，换我拖它。','选一只适合自己的轮胎，听完现场讲解，沿着标记好的二十米路线，把它拖过终点线。',[655,625],'#72b673']
 ].map(([name,place,task,quote,body,pt,bg],i)=>({name,place,task,quote,body,pt,bg,ink:[1,2,6].includes(i)?'#fffaf1':'#16141b'}))
-const num=i=>'0'+(i+1), still=i=>'assets/ip'+(i+1)+'.webp',motion=i=>'assets/play'+(i+1)+'.webp',tag=i=>'assets/tag'+(i+1)+'.png'
+const num=i=>'0'+(i+1), still=i=>'assets/ip'+(i+1)+'.webp',motion=i=>'assets/play'+(i+1)+'-lite.webp',tag=i=>'assets/tag'+(i+1)+'.png'
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches
 const art=(i,play=true)=>i===7?'<div class="eight">08</div>':'<img alt="'+stations[i].name+'" src="'+(play&&!reduce?motion(i):still(i))+'">'
 const posterBackgrounds=['#f2e824','#795a9c','#c23e2d','#cab7d4','#dc669b','#e78713','#1a7cc0']
@@ -18,7 +18,7 @@ function detailArt(index){
  const name=stations[index].name
  const path=index===0?'assets/banana-motion-poster':'assets/station'+(index+1)+'-motion-poster'
  if(reduce)return '<img src="'+path+'.png" alt="'+name+'">'
- return '<video aria-label="'+name+'的角色动画" src="'+path+'.mp4" poster="'+path+'.png" autoplay loop muted playsinline></video>'
+ return '<img class="poster-motion" alt="'+name+'的角色动画" src="'+path+'-lite.webp" fetchpriority="high" decoding="async">'
 }
 const label=i=>i===7?'<h3>谁拖谁啊</h3>':'<img class="tagline" src="'+tag(i)+'" alt="'+stations[i].name+'">'
 const skin=(el,s)=>{el.style.setProperty('--shade',s.bg);el.style.setProperty('--text',s.ink)}
@@ -135,6 +135,15 @@ function openPage(to){
  const i=Number(to),s=stations[i],done=visits.includes(i)
  skin(dialog,{bg:posterBackgrounds[i]||s.bg,ink:s.ink})
  content.innerHTML='<div class="split"><div class="bigArt'+(i===7?' animate':'')+'">'+detailArt(i)+'</div><div><div class="where">STATION '+num(i)+'　/　'+s.place+'</div>'+label(i)+'<h3>'+s.quote+'</h3><p>'+s.task+'　·　'+s.body+'</p><div class="actions">'+(done?'<button class="btn black" data-go="medal">✓ 已盖章　查看奖牌</button><button id="undo">撤销本次打卡</button>':'<button id="stamp" class="btn black">我已在现场完成，盖章！</button>')+'</div>'+(done?trackLink:'')+record+'</div></div>'
+ const animated=content.querySelector('.poster-motion')
+ if(animated){
+  const path=i===0?'assets/banana-motion-poster':'assets/station'+(i+1)+'-motion-poster'
+  // Preserve the original MP4 as a compatibility fallback for browsers without animated WebP.
+  animated.addEventListener('error',()=>{
+   if(!animated.isConnected)return
+   const fallback=document.createElement('video');fallback.muted=true;fallback.loop=true;fallback.autoplay=true;fallback.playsInline=true;fallback.poster=path+'.png';fallback.src=path+'.mp4';fallback.setAttribute('aria-label',s.name+'的角色动画');animated.replaceWith(fallback);fallback.play().catch(()=>{})
+  },{once:true})
+ }
  if(done)$('#undo').onclick=()=>{visits=visits.filter(a=>a!==i);save();openPage(to)}
  else $('#stamp').onclick=()=>{visits.push(i);save();openPage(to);showStamp(i)}
  }

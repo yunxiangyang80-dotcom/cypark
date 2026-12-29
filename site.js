@@ -128,7 +128,7 @@ function enterFilm(){
  filmPlay()
 }
 function exitFilm(){if(film.open)film.close()}
-film.onclose=()=>{video.pause();soundStart.hidden=true;if(video.readyState<3){video.removeAttribute('src');video.load()}lock();$('#poster').classList.add('arrive');try{sessionStorage.setItem('market-watched','yes')}catch{};startHeroBanana()}
+film.onclose=()=>{video.pause();soundStart.hidden=true;if(video.readyState<3){video.removeAttribute('src');video.load()}lock();$('#poster').classList.add('arrive');try{sessionStorage.setItem('market-watched','yes')}catch{}}
 function toggle(){if(video.paused)filmPlay();else video.pause()}
 $('#pause').onclick=toggle;video.onclick=toggle;soundStart.onclick=filmPlay
 video.onplay=()=>{$('#pause').textContent='Ⅱ　暂停';soundStart.hidden=true}
@@ -176,15 +176,11 @@ function setHeroMotion(el,on,upgrade=false){
   },1100+($('#party').getAttribute('aria-pressed')==='true'?i*180:0))
  }).catch(()=>{})
 }
-function startHeroBanana(){
- const el=$('#poster .i1');if(!el||reduce||film.open||dialog.open||$('#poster').inert)return
- if($('#party').getAttribute('aria-pressed')!=='true')setHeroMotion(el,true,true)
-}
 function activate(el,on){
  el.classList.toggle('active',on)
  if(reduce||$('#party').getAttribute('aria-pressed')==='true')return
  const visible=!dialog.open&&!film.open&&!$('#poster').inert
- setHeroMotion(el,(on||el.dataset.go==='0')&&visible,on||el.dataset.go==='0')
+ setHeroMotion(el,on&&visible,on)
 }
 stations.forEach((s,i)=>{
  if(i<7){
@@ -201,7 +197,6 @@ stations.forEach((s,i)=>{
 if(!reduce){
  warmHero(quickMotion(0),'high').catch(()=>{})
  setTimeout(()=>{for(let i=1;i<7;i++)warmHero(quickMotion(i),'low').catch(()=>{})},120)
- requestAnimationFrame(startHeroBanana)
 }
 const colors=['#fdea26','#ef8722','#69ba70','#fd76aa','#fff183','#fc674a','#60b7f4','#d29ae6']
 function medal(order){
@@ -262,7 +257,7 @@ function openPage(to){
 }
 dialog.onclose=()=>{
  if(dialogMedalViewer){dialogMedalViewer.dispose();dialogMedalViewer=null}
- content.innerHTML='';lock();startHeroBanana()
+ content.innerHTML='';lock()
 }
 dialog.onclick=e=>{if(e.target===dialog)dialog.close()}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)openPage(b.dataset.go)})

@@ -28,14 +28,14 @@ party.onclick=()=>{
  const on=party.getAttribute('aria-pressed')!=='true'
  party.setAttribute('aria-pressed',String(on))
  home.classList.toggle('party',on)
- all('.ip').forEach((el,i)=>{
+ all('#poster .ip').forEach((el,i)=>{
   setHeroMotion(el,on,true)
   fx(el.firstElementChild,[{scale:1},{scale:1.13,rotate:(i%2?6:-6)+'deg',offset:.42},{scale:1,rotate:'0deg'}],{duration:480,delay:i*55})
  })
  if(on)burst(home,home.clientWidth*.49,home.clientHeight*.54)
 }
 let mx=0,my=0,frame=0
-const stickers=all('.ip'),headline=$('#poster h1')
+const stickers=all('#poster .ip'),headline=$('#poster h1')
 const opening=$('.opening'),openingTitle=$('.opening-title')
 const titleRows=all('.opening-type span')
 const labelScene=$('.label-scene'),labelCards=all('.label-card')

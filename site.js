@@ -182,16 +182,19 @@ function activate(el,on){
  const visible=!dialog.open&&!film.open&&!$('#poster').inert
  setHeroMotion(el,on&&visible,on)
 }
-stations.forEach((s,i)=>{
- if(i<7){
+function makePosterSticker(i){
  const el=document.createElement('button')
- el.className='ip i'+(i+1);el.dataset.go=i;el.setAttribute('aria-label',s.name+'，查看站点')
+ el.type='button'
+ el.className='ip i'+(i+1);el.dataset.go=i;el.setAttribute('aria-label',stations[i].name+'，查看站点')
  el.innerHTML='<img class="art" alt="" src="'+still(i)+'"><img class="tag" alt="" src="'+tag(i)+'">'
+ return el
+}
+stations.slice(0,-1).forEach((_,i)=>{
+ const el=makePosterSticker(i)
  el.onpointerenter=e=>{if(e.pointerType==='mouse')activate(el,true)}
  el.onpointerleave=el.onblur=()=>activate(el,false)
  el.onfocus=()=>{if(el.matches(':focus-visible'))activate(el,true)}
  $('#poster').append(el)
- }
 })
 // Start the banana first; warm the rest in the background, including while the opening film is on screen.
 if(!reduce){

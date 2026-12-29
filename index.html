@@ -7,25 +7,25 @@
 <title>脆皮青年的宝藏地图 · 成都此地 CyPARK</title>
 <link rel="icon" href="assets/ip1.webp">
 <link rel="preload" as="image" href="assets/detail1-loop.webp" type="image/webp" fetchpriority="high" media="(prefers-reduced-motion: no-preference)">
-<link rel="stylesheet" href="site.css">
-<link rel="stylesheet" href="experience.css?v=20261229-sound">
-<link rel="stylesheet" href="motion.css?v=20261229-instant">
+<link rel="stylesheet" href="site.css?v=20261230-site-sync">
+<link rel="stylesheet" href="experience.css?v=20261230-site-sync">
+<link rel="stylesheet" href="motion.css?v=20261230-site-sync">
 <link rel="stylesheet" href="opening.css">
 <link rel="stylesheet" href="labels.css">
 <link rel="stylesheet" href="market.css">
 <link rel="stylesheet" href="market-map.css">
 <link rel="stylesheet" href="personal-route.css">
-<link rel="stylesheet" href="reward.css?v=20261229-finale">
-<link rel="stylesheet" href="finale.css?v=20261229-finale">
-<script src="site.js?v=20261229-hover-only" defer></script>
-<script src="motion.js?v=20261229-hover-only" defer></script>
+<link rel="stylesheet" href="reward.css">
+<link rel="stylesheet" href="finale.css?v=20261230-site-sync">
+<script src="site.js?v=20261230-site-sync" defer></script>
+<script src="motion.js?v=20261230-site-sync" defer></script>
 <script src="market.js" defer></script>
 <script src="market-map.js" defer></script>
 <script src="personal-route.js" defer></script>
 <script src="medal-mesh.js" defer></script>
 <script src="route-medal.js" defer></script>
 <script src="reward.js" defer></script>
-<script src="finale.js?v=20261229-finale" defer></script>
+<script src="finale.js?v=20261230-site-sync" defer></script>
 </head>
 <body>
 <svg aria-hidden="true" width="0" height="0" style="position:absolute"><defs>
@@ -40,8 +40,8 @@
 <div class="brand"><svg><use href="#spark"/></svg><div>此地 CyPARK<small>成都 · 青年运动市集</small></div></div>
 <nav><a href="#about">项目介绍</a><button data-go="medal">我的奖牌 <b class="count">0/8</b></button><button class="btn yellow" data-go="map"><svg><use href="#pin"/></svg>打卡地图</button></nav>
 </header>
-<div id="poster">
-<h1><img src="assets/logo.png" alt="脆皮青年的宝藏地图"></h1>
+<div id="poster" class="main-poster">
+<h1 class="poster-title"><img src="assets/logo.png" alt="脆皮青年的宝藏地图"></h1>
 </div>
 <div class="opening-title" aria-hidden="true">
 <div class="opening-type">
@@ -203,29 +203,25 @@
 </section>
 <section id="finale" aria-label="脆皮青年的宝藏地图，活动地点与参与方式">
  <div class="finale-shell">
-  <div class="finale-poster">
-   <div class="finale-poster-bar">
-    <span><svg aria-hidden="true"><use href="#spark"/></svg> 此地 CyPARK · 青年运动市集</span>
+  <div class="finale-layout">
+   <div class="finale-poster">
+    <div class="main-poster finale-collage" role="group" aria-label="主视觉海报">
+     <h2 class="poster-title finale-logo"><img src="assets/logo.png" alt="脆皮青年的宝藏地图"></h2>
+     <div class="finale-slot" aria-label="第八站预留位置"><b>08</b><span>待登场</span></div>
+    </div>
     <button type="button" class="finale-motion" aria-pressed="false" hidden>暂停动画</button>
    </div>
-   <div class="finale-collage" role="group" aria-label="运动市集角色">
-    <div class="finale-sparks" aria-hidden="true">
-     <svg><use href="#spark"/></svg><svg><use href="#spark"/></svg><svg><use href="#spark"/></svg>
-    </div>
-    <h2 class="finale-logo"><img src="assets/logo.png" alt="脆皮青年的宝藏地图"></h2>
-    <div class="finale-slot"><b>08</b><span>待登场</span></div>
-   </div>
-  </div>
-  <div class="finale-visit">
    <div class="finale-location">
     <h3><svg aria-hidden="true"><use href="#pin"/></svg> 活动地点</h3>
-    <p>成都盛乐社区 · 此地 CyPARK</p>
+    <p><span>成都盛乐社区</span><strong>此地 CyPARK</strong></p>
    </div>
-   <div class="finale-how">
-    <h3>参与方式</h3>
-    <ol><li>到场任选摊位</li><li>完成一站挑战</li><li>打开地图盖章</li></ol>
+   <div class="finale-visit">
+    <div class="finale-how">
+     <h3>参与方式</h3>
+     <ol><li>到场任选摊位</li><li>完成一站挑战</li><li>打开地图盖章</li></ol>
+    </div>
+    <button class="btn yellow" type="button" data-go="map">打开打卡地图</button>
    </div>
-   <button class="btn yellow" type="button" data-go="map">打开打卡地图 <svg aria-hidden="true"><use href="#arrow"/></svg></button>
   </div>
   <footer><button type="button" data-go="movie">▶　重播宣传片</button><a href="#home">回到主视觉 ↑</a></footer>
  </div>

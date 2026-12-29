@@ -26,8 +26,9 @@ nav a:hover,nav button:not(.btn):hover,.edge a:hover,.edge button:hover,footer a
 .edge a{position:absolute;left:50%;transform:translateX(-50%)}
 .edge a svg{animation:nod 1.6s infinite}
 @keyframes nod{50%{transform:translateY(5px) rotate(90deg)}}
-#poster{position:absolute;left:50%;top:51%;transform:translate(-50%,-50%);width:min(92vw,calc((100svh - 145px)*1.88));aspect-ratio:1.88}
-h1{position:absolute;left:15%;bottom:0;width:68%;z-index:10;pointer-events:none}
+.main-poster{aspect-ratio:1.88}
+#poster{position:absolute;left:50%;top:51%;transform:translate(-50%,-50%);width:min(92vw,calc((100svh - 145px)*1.88))}
+.poster-title{position:absolute;left:15%;bottom:0;width:68%;z-index:10;pointer-events:none}
 .ip{position:absolute;left:var(--x);top:var(--y);width:var(--w);display:block;z-index:2;transition:transform .26s cubic-bezier(.2,.85,.35,1.6)}
 .ip .tag{position:absolute;width:var(--t);left:var(--l);top:var(--u);transition:transform .23s;z-index:1}
 .ip .art{pointer-events:none}

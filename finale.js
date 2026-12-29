@@ -2,15 +2,13 @@
  const finale=$('#finale')
  const collage=finale.querySelector('.finale-collage')
  const toggle=finale.querySelector('.finale-motion')
- const stickers=stations.slice(0,-1).map((station,index)=>{
-  const button=document.createElement('button')
-  button.type='button'
-  button.className='finale-ip finale-ip-'+(index+1)
-  button.dataset.go=index
-  button.setAttribute('aria-label',station.name+'，查看玩法')
-  button.innerHTML=`<img class="finale-art" src="${still(index)}" alt=""><img class="finale-tag" src="${tag(index)}" alt="">`
+ const stickers=stations.slice(0,-1).map((_,index)=>{
+  const button=makePosterSticker(index)
+  button.classList.add('finale-ip','finale-ip-'+(index+1))
+  const art=button.querySelector('.art')
+  art.classList.add('finale-art')
   collage.append(button)
-  return {button,art:button.querySelector('.finale-art'),index}
+  return {button,art,index}
  })
  let paused=reduce
  let near=false

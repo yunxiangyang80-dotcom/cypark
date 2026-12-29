@@ -54,8 +54,8 @@
  @keyframes slideText{from{opacity:0;translate:0 12px}}
 }
 @media(max-aspect-ratio:6/5){
- #poster .i5{z-index:9;--u:11%}
- #poster .i7{--w:39%;--y:45%}
+ .main-poster .i5{z-index:9;--u:11%}
+ .main-poster .i7{--w:39%;--y:45%}
  #poster .i7.active{z-index:8}
  #poster .ip.active{transform:scale(1.05) rotate(-1deg)}
  #poster .ip.active .tag{transform:rotate(-3deg) scale(1.04)}

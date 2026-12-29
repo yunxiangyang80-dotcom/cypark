@@ -162,6 +162,8 @@ function setHeroMotion(el,on,upgrade=false){
  const state={on,timer:null};heroState.set(el,state)
  if(!on||reduce){el.classList.remove('hero-warming');if(image.getAttribute('src')!==still(i))image.src=still(i);return}
  const valid=()=>heroState.get(el)===state&&el.isConnected&&!$('#poster').inert
+ const cached=heroCache.get(motion(i))?.image
+ if(upgrade&&cached?.complete&&cached.naturalWidth){image.src=motion(i);el.classList.remove('hero-warming');return}
  // The original still is animated locally while the small loop is being decoded.
  el.classList.add('hero-warming')
  warmHero(quickMotion(i),'high').catch(()=>warmHero(motion(i),'high')).then(url=>{
@@ -171,18 +173,18 @@ function setHeroMotion(el,on,upgrade=false){
   if(upgrade&&url!==motion(i))state.timer=setTimeout(()=>{
    if(!valid())return
    warmHero(motion(i),'low').then(hq=>{if(valid())image.src=hq}).catch(()=>{})
-  },1100)
+  },1100+($('#party').getAttribute('aria-pressed')==='true'?i*180:0))
  }).catch(()=>{})
 }
 function startHeroBanana(){
  const el=$('#poster .i1');if(!el||reduce||film.open||dialog.open||$('#poster').inert)return
- if($('#party').getAttribute('aria-pressed')!=='true')setHeroMotion(el,true)
+ if($('#party').getAttribute('aria-pressed')!=='true')setHeroMotion(el,true,true)
 }
 function activate(el,on){
  el.classList.toggle('active',on)
  if(reduce||$('#party').getAttribute('aria-pressed')==='true')return
  const visible=!dialog.open&&!film.open&&!$('#poster').inert
- setHeroMotion(el,(on||el.dataset.go==='0')&&visible,on)
+ setHeroMotion(el,(on||el.dataset.go==='0')&&visible,on||el.dataset.go==='0')
 }
 stations.forEach((s,i)=>{
  if(i<7){

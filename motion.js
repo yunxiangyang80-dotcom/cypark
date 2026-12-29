@@ -29,7 +29,7 @@ party.onclick=()=>{
  party.setAttribute('aria-pressed',String(on))
  home.classList.toggle('party',on)
  all('.ip').forEach((el,i)=>{
-  setHeroMotion(el,on)
+  setHeroMotion(el,on,true)
   fx(el.firstElementChild,[{scale:1},{scale:1.13,rotate:(i%2?6:-6)+'deg',offset:.42},{scale:1,rotate:'0deg'}],{duration:480,delay:i*55})
  })
  if(on)burst(home,home.clientWidth*.49,home.clientHeight*.54)
@@ -74,7 +74,7 @@ function renderOpening(progress){
     setHeroMotion(sticker,false)
    })
   }else if(party.getAttribute('aria-pressed')==='true'){
-   stickers.forEach(sticker=>setHeroMotion(sticker,true))
+   stickers.forEach(sticker=>setHeroMotion(sticker,true,true))
   }else startHeroBanana()
  }
  stickers.forEach((sticker,i)=>{

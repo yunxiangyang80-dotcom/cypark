@@ -138,3 +138,7 @@ dialog::backdrop{background:#15111fc9}
  #film #progress{bottom:calc(50% - 28.125vw)}
 }
 @media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+
+/* If audible autoplay is blocked, a direct gesture starts the same unmuted film. */
+#sound-start{position:absolute;z-index:3;left:50%;top:50%;transform:translate(-50%,-50%);font-size:clamp(15px,2vw,22px);white-space:nowrap;box-shadow:0 3px 18px #0006}
+#sound-start[hidden]{display:none!important}

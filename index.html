@@ -8,7 +8,7 @@
 <link rel="icon" href="assets/ip1.webp">
 <link rel="preload" as="image" href="assets/detail1-loop.webp" type="image/webp" fetchpriority="high" media="(prefers-reduced-motion: no-preference)">
 <link rel="stylesheet" href="site.css">
-<link rel="stylesheet" href="experience.css?v=20261229-finale">
+<link rel="stylesheet" href="experience.css?v=20261229-sound">
 <link rel="stylesheet" href="motion.css">
 <link rel="stylesheet" href="opening.css">
 <link rel="stylesheet" href="labels.css">
@@ -17,7 +17,7 @@
 <link rel="stylesheet" href="personal-route.css">
 <link rel="stylesheet" href="reward.css?v=20261229-finale">
 <link rel="stylesheet" href="finale.css?v=20261229-finale">
-<script src="site.js?v=20261229-finale" defer></script>
+<script src="site.js?v=20261229-sound" defer></script>
 <script src="motion.js" defer></script>
 <script src="market.js" defer></script>
 <script src="market-map.js" defer></script>
@@ -236,8 +236,9 @@
 <div id="content"></div>
 </div></dialog>
 <dialog id="film" aria-label="开场宣传片">
-<video poster="assets/intro-poster.webp" muted playsinline preload="none"></video>
-<div class="filmbar"><button id="pause">Ⅱ　暂停</button><button id="volume">开启声音</button><button id="skip" class="btn yellow">跳过，进入海报 <svg><use href="#arrow"/></svg></button></div>
+<video poster="assets/intro-poster.webp" playsinline preload="none"></video>
+<button id="sound-start" class="btn yellow" type="button" hidden>▶　点击有声播放</button>
+<div class="filmbar"><button id="pause">Ⅱ　暂停</button><button id="volume">关闭声音</button><button id="skip" class="btn yellow">跳过，进入海报 <svg><use href="#arrow"/></svg></button></div>
 <div id="progress"></div></dialog>
 </body>
 </html>

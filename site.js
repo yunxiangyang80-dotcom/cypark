@@ -110,21 +110,31 @@ function introSource(){
  const saving=navigator.connection?.saveData
  return compact||saving?'assets/intro-mobile.mp4':'assets/intro.mp4'
 }
+const soundStart=$('#sound-start')
+function filmPlay(){
+ const playing=video.play()
+ if(playing)playing.catch(()=>{
+  if(!film.open)return
+  $('#pause').textContent='▶　播放'
+  soundStart.hidden=false
+  soundStart.textContent=video.muted?'▶　点击播放':'▶　点击有声播放'
+ })
+}
 function enterFilm(){
  const src=introSource()
  if(video.getAttribute('src')!==src){video.src=src}
  $('#progress').style.width='0%'
- $('#poster').classList.remove('arrive');film.showModal();lock();video.muted=true;video.currentTime=0;$('#volume').textContent='开启声音'
- video.play().catch(()=>{$('#pause').textContent='▶　播放'})
+ $('#poster').classList.remove('arrive');film.showModal();lock();video.defaultMuted=false;video.muted=false;video.currentTime=0;$('#volume').textContent='关闭声音';soundStart.hidden=true
+ filmPlay()
 }
 function exitFilm(){if(film.open)film.close()}
-film.onclose=()=>{video.pause();if(video.readyState<3){video.removeAttribute('src');video.load()}lock();$('#poster').classList.add('arrive');try{sessionStorage.setItem('market-watched','yes')}catch{}}
-function toggle(){if(video.paused) video.play().catch(exitFilm);else video.pause()}
-$('#pause').onclick=toggle;video.onclick=toggle
-video.onplay=()=>$('#pause').textContent='Ⅱ　暂停'
+film.onclose=()=>{video.pause();soundStart.hidden=true;if(video.readyState<3){video.removeAttribute('src');video.load()}lock();$('#poster').classList.add('arrive');try{sessionStorage.setItem('market-watched','yes')}catch{}}
+function toggle(){if(video.paused)filmPlay();else video.pause()}
+$('#pause').onclick=toggle;video.onclick=toggle;soundStart.onclick=filmPlay
+video.onplay=()=>{$('#pause').textContent='Ⅱ　暂停';soundStart.hidden=true}
 video.onpause=()=>$('#pause').textContent='▶　播放'
 video.onended=video.onerror=$('#skip').onclick=exitFilm
-$('#volume').onclick=()=>{video.muted=!video.muted;$('#volume').textContent=video.muted?'开启声音':'关闭声音'}
+$('#volume').onclick=()=>{video.muted=!video.muted;$('#volume').textContent=video.muted?'开启声音':'关闭声音';if(!soundStart.hidden)soundStart.textContent=video.muted?'▶　点击播放':'▶　点击有声播放'}
 video.ontimeupdate=()=>$('#progress').style.width=video.currentTime/(video.duration||30)*100+'%'
 let seen=false
 try{seen=!!sessionStorage.getItem('market-watched')}catch{}

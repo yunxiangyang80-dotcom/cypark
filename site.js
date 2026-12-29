@@ -27,7 +27,7 @@ function ipStamp(index){
  const art=index===stations.length-1?'<b>'+num(index)+'</b>':'<img src="'+still(index)+'" alt="">'
  return '<span class="ip-seal" style="--seal-color:'+station.bg+';--seal-ink:'+station.ink+'" aria-hidden="true">'+art+'<i>'+num(index)+'</i></span>'
 }
-const film=$('#film'),video=$('video'),dialog=$('#experience'),content=$('#content')
+const film=$('#film'),video=$('#film video'),dialog=$('#experience'),content=$('#content')
 const storeKey='cypark-market-v1'
 let saved=true,visits=[],current='home'
 let dialogMedalViewer=null
@@ -40,12 +40,20 @@ function save(){
  document.dispatchEvent(new Event('market-checkin'))
 }
 function lock(){document.documentElement.style.overflow=(dialog.open||film.open)?'hidden':''}
+function introSource(){
+ const compact=matchMedia('(max-width: 800px), (pointer: coarse) and (max-width: 1200px)').matches
+ const saving=navigator.connection?.saveData
+ return compact||saving?'assets/intro-mobile.mp4':'assets/intro.mp4'
+}
 function enterFilm(){
+ const src=introSource()
+ if(video.getAttribute('src')!==src){video.src=src}
+ $('#progress').style.width='0%'
  $('#poster').classList.remove('arrive');film.showModal();lock();video.muted=true;video.currentTime=0;$('#volume').textContent='开启声音'
  video.play().catch(()=>{$('#pause').textContent='▶　播放'})
 }
 function exitFilm(){if(film.open)film.close()}
-film.onclose=()=>{video.pause();lock();$('#poster').classList.add('arrive');try{sessionStorage.setItem('market-watched','yes')}catch{}}
+film.onclose=()=>{video.pause();if(video.readyState<3){video.removeAttribute('src');video.load()}lock();$('#poster').classList.add('arrive');try{sessionStorage.setItem('market-watched','yes')}catch{}}
 function toggle(){if(video.paused) video.play().catch(exitFilm);else video.pause()}
 $('#pause').onclick=toggle;video.onclick=toggle
 video.onplay=()=>$('#pause').textContent='Ⅱ　暂停'

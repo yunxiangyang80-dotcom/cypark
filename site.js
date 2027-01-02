@@ -96,13 +96,13 @@ const film=$('#film'),video=$('#film video'),dialog=$('#experience'),content=$('
 const storeKey='cypark-market-v1'
 let saved=true,visits=[],current='home'
 let dialogMedalViewer=null
-try{visits=Array.from(new Set(JSON.parse(localStorage.getItem(storeKey)||'[]').filter(i=>Number.isInteger(i)&&stations[i])))}catch{saved=false}
-function count(){ $('.count').textContent=visits.length+'/8'}
+try{visits=JSON.parse(localStorage.getItem(storeKey)||'[]').filter(i=>Number.isInteger(i)&&stations[i])}catch{saved=false}
+function count(){ $('.count').textContent=new Set(visits).size+'/'+stations.length}
 count()
-function save(){
+function save(index){
  try{localStorage.setItem(storeKey,JSON.stringify(visits));saved=true}catch{saved=false}
  count()
- document.dispatchEvent(new Event('market-checkin'))
+ document.dispatchEvent(new CustomEvent('market-checkin',{detail:{index}}))
 }
 function lock(){document.documentElement.style.overflow=(dialog.open||film.open)?'hidden':''}
 function introSource(){
@@ -204,10 +204,12 @@ if(!reduce){
 const colors=['#fdea26','#ef8722','#69ba70','#fd76aa','#fff183','#fc674a','#60b7f4','#d29ae6']
 function medal(order){
  const coords=order.map(i=>stations[i].pt)
- let xs=coords.map(a=>a[0]),ys=coords.map(a=>a[1]),cx=(Math.max(...xs)+Math.min(...xs))/2,cy=(Math.max(...ys)+Math.min(...ys))/2
+ const unique = [...new Set(order)]
+ const xs=unique.map(i=>stations[i].pt[0]),ys=unique.map(i=>stations[i].pt[1])
+ const cx=(Math.max(...xs)+Math.min(...xs))/2,cy=(Math.max(...ys)+Math.min(...ys))/2
  const k=Math.min(.62,310/Math.max(1,Math.max(...xs)-Math.min(...xs)),273/Math.max(1,Math.max(...ys)-Math.min(...ys)))
  const pts=coords.map(([x,y])=>[Math.round(250+(x-cx)*k),Math.round(284+(y-cy)*k)])
- const r=order.length===1?92:order.length===2?54:40
+ const r=unique.length===1?92:unique.length===2?54:40
  let top=pts[0],d='M'+pts.join(' L')+' l.01 0'
  top=[Math.min(386,Math.max(110,top[0])),top[1]]
  let svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500" role="img" aria-label="打卡顺序 '+order.map(num).join('、')+'"><g stroke="#15121a" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">'
@@ -215,7 +217,10 @@ function medal(order){
  for(const [w,c,y] of [[r*2+14,'#15121a',7],[r*2+14,'#15121a',0],[r*2+5,'#fffbf1',0],[r*2-14,'#19161e',0],[r*2-22,'#ffd72e',0],[4,'#231928',0]]){
  svg+='<path d="'+d+'" transform="translate(0 '+y+')" fill="none" stroke="'+c+'" stroke-width="'+w+'" '+(w===4?'stroke-dasharray="8 10"':'')+'/>'
  }
+ const stamped = new Set()
  pts.forEach(([x,y],j)=>{
+ if(stamped.has(order[j])) return
+ stamped.add(order[j])
  let i=order[j];svg+='<g transform="translate('+x+' '+y+')"><circle r="'+(r-10)+'" fill="'+colors[i]+'"/><text y="'+r*.22+'" text-anchor="middle" stroke="none" fill="#16141b" font-family="Arial,sans-serif" font-weight="900" font-style="italic" font-size="'+r*.68+'">'+num(i)+'</text></g>'
  })
  return svg+'</g></svg>'
@@ -240,21 +245,24 @@ function openPage(to){
  const trackLink='<a class="dialog-route-link" href="#personal-route" data-route-mode="live">查看个人轨迹 <svg aria-hidden="true"><use href="#arrow"/></svg></a>'
  if(onMap){
  skin(dialog,{bg:'#fff8e9',ink:'#16141b'})
- content.innerHTML='<div class="split"><div>'+mapScene()+'<small>站点示意 · 虚线为推荐路线，位置以现场为准</small></div><div><h2>打卡地图</h2><p>点选摊位，完成现场体验后再盖章。</p><div class="list">'+stations.map((s,i)=>'<button data-go="'+i+'"><b>'+num(i)+'</b>'+s.name+(visits.includes(i)?' ✓':'')+'</button>').join('')+'</div><button class="btn black" data-go="medal">我的奖牌　'+visits.length+' / 8　↗</button>'+trackLink+record+'</div></div>'
+ content.innerHTML='<div class="split"><div>'+mapScene()+'<small>站点示意 · 虚线为推荐路线，位置以现场为准</small></div><div><h2>打卡地图</h2><p>每次完成现场体验都可以盖章。同一摊位可以重复打卡。</p><div class="list">'+stations.map((s,i)=>{
+  const times=visits.filter(index=>index===i).length
+  return '<button data-go="'+i+'"><b>'+num(i)+'</b>'+s.name+(times?' ×'+times:'')+'</button>'
+ }).join('')+'</div><button class="btn black" data-go="medal">我的奖牌　'+visits.length+' 次打卡　↗</button>'+trackLink+record+'</div></div>'
  }else if(onMedal){
  skin(dialog,{bg:'#267cc3',ink:'#fffaf1'})
- const n=visits.length
- content.innerHTML='<div class="split"><div class="myMedal">'+routeMedalViewerMarkup()+'</div><div><h2>我的奖牌</h2><p>'+(n?'已集 '+n+' 章　'+(n===8?'八站集齐！':n>=5?'再集 '+(8-n)+' 章解锁完整奖牌。':n>=3?'再集 '+(5-n)+' 章可领徽章。':'再集 '+(3-n)+' 章可领贴纸。'):'从喜欢的摊位开始。完成第一站，路线奖牌就会在这里长出来。')+'</p><p class="seq">'+visits.map(num).join(' → ')+'</p><div class="actions"><button class="btn yellow" data-go="map">去打卡地图</button>'+(n?'<button class="line" id="download">保存路线图</button>':'')+'</div>'+record+'</div></div>'
+ const n=new Set(visits).size
+ content.innerHTML='<div class="split"><div class="myMedal">'+routeMedalViewerMarkup()+'</div><div><h2>我的奖牌</h2><p>'+(n?'已打卡 '+visits.length+' 次，走过 '+n+' 站。'+(n===8?'八站集齐！':n>=5?'再去 '+(8-n)+' 个新站点解锁完整奖牌。':n>=3?'再去 '+(5-n)+' 个新站点可领徽章。':'再去 '+(3-n)+' 个新站点可领贴纸。'):'从喜欢的摊位开始。完成第一站，路线奖牌就会在这里长出来。')+'</p><p class="seq">'+visits.map(num).join(' → ')+'</p><div class="actions"><button class="btn yellow" data-go="map">去打卡地图</button>'+(n?'<button class="line" id="download">保存路线图</button>':'')+'</div>'+record+'</div></div>'
  dialogMedalViewer=mountRouteMedal(content.querySelector('.route-medal-viewer'))
  dialogMedalViewer.update(visits)
  if(n)$('#download').onclick=download
  }else{
- const i=Number(to),s=stations[i],done=visits.includes(i)
+ const i=Number(to),s=stations[i],times=visits.filter(index=>index===i).length
  skin(dialog,{bg:posterBackgrounds[i]||s.bg,ink:s.ink})
- content.innerHTML='<div class="split"><div class="bigArt'+(i===7?' animate':'')+'">'+detailArt(i)+'</div><div><div class="where">STATION '+num(i)+'　/　'+s.place+'</div>'+label(i)+'<h3>'+s.quote+'</h3><p>'+s.task+'　·　'+s.body+'</p><div class="actions">'+(done?'<button class="btn black" data-go="medal">✓ 已盖章　查看奖牌</button><button id="undo">撤销本次打卡</button>':'<button id="stamp" class="btn black">我已在现场完成，盖章！</button>')+'</div>'+(done?trackLink:'')+record+'</div></div>'
+ content.innerHTML='<div class="split"><div class="bigArt'+(i===7?' animate':'')+'">'+detailArt(i)+'</div><div><div class="where">STATION '+num(i)+'　/　'+s.place+'</div>'+label(i)+'<h3>'+s.quote+'</h3><p>'+s.task+'　·　'+s.body+'</p><div class="actions"><button id="stamp" class="btn black">'+(times?'再次完成，盖章！':'我已在现场完成，盖章！')+'</button>'+(times?'<button data-go="medal">查看奖牌</button><button id="undo">撤销本站最近一次</button>':'')+'</div>'+(times?'<p>本站已打卡 '+times+' 次</p>'+trackLink:'')+record+'</div></div>'
  playDetail(i)
- if(done)$('#undo').onclick=()=>{visits=visits.filter(a=>a!==i);save();openPage(to)}
- else $('#stamp').onclick=()=>{visits.push(i);save();openPage(to);showStamp(i)}
+ if(times) $('#undo').onclick=()=>{visits.splice(visits.lastIndexOf(i),1);save();openPage(to)}
+ $('#stamp').onclick=()=>{visits.push(i);save(i);openPage(to);showStamp(i);$('#stamp').focus({preventScroll:true})}
  }
  dialog.scrollTop=0;$('#return').focus({preventScroll:true})
 }
@@ -272,9 +280,9 @@ function download(){
  ctx.strokeStyle='#fffaf1';ctx.lineWidth=3;ctx.strokeRect(35,35,1210,1466)
  ctx.drawImage(img,90,160,1100,1100)
  ctx.textAlign='center';ctx.fillStyle='#fffaf1';ctx.font='900 75px "Microsoft YaHei",sans-serif';ctx.fillText('脆皮青年的宝藏地图',640,139)
- ctx.font='bold 40px Arial,sans-serif';ctx.fillText('成都  ·  此地 CyPARK      '+order.length+' / 8  站',640,1433)
+ ctx.font='bold 40px "Microsoft YaHei",sans-serif';ctx.fillText('成都  ·  此地 CyPARK      '+order.length+' 次打卡',640,1433)
  ctx.fillStyle='#f9ed28';ctx.font='italic 900 54px Arial';ctx.fillText(order.map(num).join(' → '),640,1322,1110)
- const a=document.createElement('a');a.download='脆皮青年的宝藏地图-'+order.map(num).join('-')+'.png';a.href=canvas.toDataURL();a.click()
+ const a=document.createElement('a');a.download='脆皮青年的宝藏地图-'+order.length+'次打卡.png';a.href=canvas.toDataURL();a.click()
  }
  img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(medal(order).replace('<svg ','<svg width="1100" height="1100" '))
 }

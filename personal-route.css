@@ -92,7 +92,7 @@
 .trace-pin.is-stamped{background:var(--pin);color:var(--pin-text)}
 .trace-pin i{
  position:absolute;right:-.7em;top:-.6em;display:none;place-items:center;
- border:1px solid var(--milk);border-radius:50%;width:1.6em;aspect-ratio:1;
+ border:1px solid var(--milk);border-radius:20px;min-width:1.6em;height:1.6em;padding-inline:.2em;
  background:#a62a68;color:white;font-size:.62em;font-weight:900;font-style:normal;
 }
 .trace-pin.is-stamped i{display:grid}
@@ -121,6 +121,8 @@
 .passport-station:not(.is-stamped) .ip-seal{filter:grayscale(1);opacity:.37}
 .passport-station:hover{border:1px solid var(--ink);transform:translateY(-2px);background:#fffaf1}
 .passport-station.is-stamped{border:1px solid var(--ink);background:#fff7ea;box-shadow:1px 2px var(--ink)}
+.station-visits{font-size:.9em;color:#90215b;line-height:1}
+.station-visits:empty{display:none}
 .passport-controls{display:flex;align-items:center;gap:clamp(10px,1.35vw,22px);flex-wrap:wrap}
 .passport-controls button{font-size:clamp(12px,1.05vw,17px);font-weight:900}
 .passport-controls button:disabled{opacity:.42;cursor:default;transform:none;box-shadow:none}
@@ -130,7 +132,7 @@
 #personal-route [hidden]{display:none}
 @media(prefers-reduced-motion:no-preference){
  .trace-segment.new-segment :is(.trace-outline,.trace-ink){stroke-dasharray:1;animation:trace-ink-in .45s ease-out both}
- .trace-segment.new-segment .trace-arrow{animation:trace-arrow-in .2s .24s ease-out both}
+ .trace-arrow.new-arrow{animation:trace-arrow-in .2s .24s ease-out both}
  .passport-station.just-stamped .ip-seal,.trace-pin.just-stamped{animation:trace-stamp-in .38s cubic-bezier(.22,.9,.46,1.32) both}
  @keyframes trace-ink-in{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
  @keyframes trace-arrow-in{from{opacity:0}to{opacity:1}}

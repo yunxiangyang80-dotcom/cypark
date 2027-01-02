@@ -8,15 +8,16 @@
  const clear = $('.demo-clear')
  const modeButtons = all('.personal-modes button')
  const demoKey = 'cypark-demo-route-v1'
- const exampleOrder = [4,2,0,3,5,6,7,1]
+ const exampleOrder = [4,2,6,0,5,4]
  let demo = []
  let mode = 'demo'
  let playback = null
+ let exampleStep = 0
  window.currentPersonalRoute = () => ({mode,order:[...(mode==='demo'?demo:visits)]})
 
  try {
   const stored = JSON.parse(localStorage.getItem(demoKey) || '[]')
-  if (Array.isArray(stored)) demo = [...new Set(stored.filter(i => Number.isInteger(i) && stations[i]))]
+  if (Array.isArray(stored)) demo = stored.filter(i => Number.isInteger(i) && stations[i])
  } catch {
   // The demonstration also works when this browser disables local storage.
  }
@@ -41,10 +42,6 @@
    return
   }
   stopPlayback()
-  if (demo.includes(index)) {
-   status.textContent = stations[index].name+'已经盖过章了。'
-   return
-  }
   addDemoStamp(index)
  }
 
@@ -61,7 +58,7 @@
   const tile = document.createElement('button')
   tile.type = 'button'
   tile.className = 'passport-station'
-  tile.innerHTML = ipStamp(index)+'<span>'+station.name+'</span>'
+  tile.innerHTML = ipStamp(index)+'<span>'+station.name+'</span><small class="station-visits" aria-hidden="true"></small>'
   tile.onclick = () => activate(index)
   passport.append(tile)
   return {pin,tile}
@@ -70,48 +67,61 @@
  function buildSegment(from,to,animate) {
   const [x1,y1] = stations[from].pt
   const [x2,y2] = stations[to].pt
-  const midX = (x1+x2)/2
-  const midY = (y1+y2)/2
+  const arrowX = x1+(x2-x1)*.62
+  const arrowY = y1+(y2-y1)*.62
   const direction = Math.atan2(y2-y1,x2-x1)*180/Math.PI
   const path = 'M'+x1+' '+y1+'L'+x2+' '+y2
-  return '<g class="trace-segment'+(animate?' new-segment':'')+'" data-stations="'+num(from)+' '+num(to)+'">'+
+  const line = '<g class="trace-segment'+(animate?' new-segment':'')+'" data-stations="'+num(from)+' '+num(to)+'">'+
    '<path d="'+path+'" pathLength="1" class="trace-outline"/>'+
-   '<path d="'+path+'" pathLength="1" class="trace-ink"/>'+
-   '<path class="trace-arrow" d="M4 -15L22 0L4 15" transform="translate('+midX+' '+midY+') rotate('+direction+')"/></g>'
+   '<path d="'+path+'" pathLength="1" class="trace-ink"/></g>'
+  const arrow = '<path class="trace-arrow'+(animate?' new-arrow':'')+'" d="M-13 -11L0 0L-13 11" transform="translate('+arrowX+' '+arrowY+') rotate('+direction+')"/>'
+  return {line,arrow}
  }
 
  function render(freshIndex) {
   const simulated = mode === 'demo'
   const order = simulated ? demo : visits
+  const counts = Array(stations.length).fill(0)
+  order.forEach(index => counts[index]++)
   modeButtons.forEach(button => button.setAttribute('aria-pressed',button.dataset.routeMode===mode))
   $('.trace-mode').textContent = simulated ? '模拟记录' : '现场记录'
-  $('.passport-hint').textContent = simulated ? '任选一站盖章。模拟记录单独保存。' : '点站点查看玩法，在详情里确认现场完成。'
+  $('.passport-hint').textContent = simulated ? '点任意一站盖章，同一站可以盖多次。' : '点站点查看玩法，每次完成后都可以再次盖章。'
   $('.trace-sequence').textContent = order.length ? order.map(num).join(' → ') : '等待第一枚印章'
-  $('.passport-count').innerHTML = order.length+' <span>/ '+stations.length+'</span>'
-  $('.passport-count').setAttribute('aria-label','已获 '+order.length+' 枚印章，共 '+stations.length+' 枚')
+  $('.passport-count').innerHTML = order.length+' <span>次打卡</span>'
   $('.live-checkin').hidden = simulated
   for (const button of [play,undo,clear]) button.hidden = !simulated
-  play.textContent = playback!==null ? '暂停示例' : '播放示例'
-  play.disabled = playback===null && order.length===stations.length
+  play.textContent = playback!==null ? '暂停示例' : '播放闭环示例'
   undo.disabled = clear.disabled = order.length===0
-  const newSegments = []
+  const segments = new Map()
   for (let at=1; at<order.length; at++) {
+   const from = order[at-1], to = order[at]
+   if (from===to) continue
    const fresh = at===order.length-1 && order[at]===freshIndex
-   newSegments.push(buildSegment(order[at-1],order[at],fresh))
+   const key = from+':'+to
+   segments.delete(key)
+   segments.set(key,{from,to,fresh})
   }
-  lines.innerHTML = newSegments.join('')
+  const segmentsToDraw = [...segments.values()].map(({from,to,fresh}) => buildSegment(from,to,fresh))
+  lines.innerHTML = segmentsToDraw.map(segment=>segment.line).join('')+segmentsToDraw.map(segment=>segment.arrow).join('')
   stationControls.forEach(({pin,tile},index) => {
-   const position = order.indexOf(index)
-   const stamped = position>=0
+   const times = counts[index]
+   const stamped = times>0
    const label = '第'+(index+1)+'站，'+stations[index].name+
-    (stamped?'，已盖章，打卡顺序第'+(position+1)+'位':simulated?'，模拟盖章':'，查看玩法')
+    (stamped?'，已打卡 '+times+' 次':'')+(simulated?'，点击盖章':'，查看玩法')
    for (const control of [pin,tile]) {
     control.classList.toggle('is-stamped',stamped)
-    control.classList.toggle('just-stamped',index===freshIndex)
+    control.classList.remove('just-stamped')
     control.setAttribute('aria-label',label)
    }
+   if (index===freshIndex) {
+    // Restart the stamp animation even when two visits use the same button.
+    void pin.offsetWidth
+    pin.classList.add('just-stamped')
+    tile.classList.add('just-stamped')
+   }
    pin.title = stations[index].name
-   pin.querySelector('i').textContent = stamped ? position+1 : ''
+   pin.querySelector('i').textContent = stamped ? '×'+times : ''
+   tile.querySelector('.station-visits').textContent = stamped ? '×'+times : ''
   })
   document.dispatchEvent(new Event('personal-route-change'))
  }
@@ -129,16 +139,14 @@
   if (playback===null) return
   clearTimeout(playback)
   playback = null
-  play.textContent = '播放示例'
+  play.textContent = '播放闭环示例'
  }
  function playNext(){
-  const next = exampleOrder.find(index => !demo.includes(index))
-  if (next===undefined) {
-   stopPlayback()
-   play.disabled = true
-   return
-  }
-  playback = setTimeout(playNext,850)
+  const next = exampleOrder[exampleStep++]
+  if (exampleStep===exampleOrder.length) {
+   playback = null
+   exampleStep = 0
+  } else playback = setTimeout(playNext,850)
   addDemoStamp(next)
  }
  play.onclick = () => {
@@ -156,6 +164,7 @@
  clear.onclick = () => {
   stopPlayback()
   demo = []
+  exampleStep = 0
   storeDemo()
   status.textContent = '已清空模拟记录，可以重新选站。'
   render()
@@ -173,8 +182,8 @@
    lock()
   }
  })
- document.addEventListener('market-checkin',() => {
-  if (mode==='live') render()
+ document.addEventListener('market-checkin',event => {
+  if (mode==='live') render(event.detail?.index)
  })
  render()
 })()

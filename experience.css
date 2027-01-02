@@ -36,7 +36,7 @@ dialog::backdrop{background:#15111fc9}
 .split .tagline+h3{margin:0}
 .split .where+h3{font-size:50px;font-style:italic;background:#16141b;color:var(--yellow);width:max-content;padding:0 .34em;margin:.35em 0}
 .split p{font-size:clamp(16px,1.18vw,21px);line-height:1.8;margin:1em 0;font-weight:500}
-.split .seq{font-weight:bold;font-style:italic;color:var(--yellow)}
+.split .seq{font-weight:bold;font-style:italic;color:var(--yellow);overflow-wrap:anywhere}
 .bigArt img{height:min(49svh,440px);object-fit:contain}
 .bigArt video{
  display:block;width:100%;height:min(49svh,440px);object-fit:contain;

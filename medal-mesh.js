@@ -72,23 +72,35 @@
 
  window.routeMedalMesh = function(order){
   if (!order.length) return null
-  const original = order.map(index=>stations[index].pt)
+  const original = [...new Set(order)].map(index=>stations[index].pt)
   const maxX=Math.max(...original.map(pt=>pt[0])), minX=Math.min(...original.map(pt=>pt[0]))
   const maxY=Math.max(...original.map(pt=>pt[1])), minY=Math.min(...original.map(pt=>pt[1]))
   const scale=266/Math.max(223,maxX-minX,maxY-minY)
-  const points=original.map(([x,y],i)=>({
-   x:(x-(maxX+minX)/2)*scale, y:(y-(maxY+minY)/2)*scale, station:order[i]
-  }))
+  const inlays=new Map()
+  const segments=new Map()
+  const points=order.map((station,i)=>{
+   if(!inlays.has(station)){
+    const [x,y]=stations[station].pt
+    inlays.set(station,{x:(x-(maxX+minX)/2)*scale,y:(y-(maxY+minY)/2)*scale,station,position:i+1})
+   }
+   return inlays.get(station)
+  })
+  for(let i=1;i<points.length;i++){
+   const a=points[i-1], b=points[i]
+   if(a===b) continue
+   const key=Math.min(a.station,b.station)+':'+Math.max(a.station,b.station)
+   segments.set(key,[a,b])
+  }
+  const stamps=[...inlays.values()]
+  const edges=[...segments.values()]
   const start=points[0]
-  const centerY=points.reduce((sum,p)=>sum+p.y,0)/points.length
-  const centerX=points.reduce((sum,p)=>sum+p.x,0)/points.length
-  const angle=points.length===1 ? -Math.PI/2 : Math.atan2(start.y-centerY,start.x-centerX)
+  const centerY=stamps.reduce((sum,p)=>sum+p.y,0)/stamps.length
+  const centerX=stamps.reduce((sum,p)=>sum+p.x,0)/stamps.length
+  const angle=stamps.length===1 ? -Math.PI/2 : Math.atan2(start.y-centerY,start.x-centerX)
   function bodyDistance(x,y){
    let distance=Infinity
-   for(let i=0;i<points.length;i++){
-    distance=Math.min(distance,discDistance(x,y,points[i])-plateRadius)
-    if(i>0) distance=Math.min(distance,segmentDistance(x,y,points[i-1],points[i])-barRadius)
-   }
+   for(const point of stamps) distance=Math.min(distance,discDistance(x,y,point)-plateRadius)
+   for(const [a,b] of edges) distance=Math.min(distance,segmentDistance(x,y,a,b)-barRadius)
    return distance
   }
   // Pick a clear spot beside the first stamp so the eye does not cut another stretch of the route.
@@ -123,6 +135,6 @@
   const vertices=rings.flat()
   const x0=Math.min(...vertices.map(v=>v.x)), x1=Math.max(...vertices.map(v=>v.x))
   const y0=Math.min(...vertices.map(v=>v.y)), y1=Math.max(...vertices.map(v=>v.y))
-  return {points,face,sides,x:(x0+x1)/2,y:(y0+y1)/2,span:Math.max(x1-x0,y1-y0)}
+  return {points,stamps,face,sides,x:(x0+x1)/2,y:(y0+y1)/2,span:Math.max(x1-x0,y1-y0)}
  }
 })()

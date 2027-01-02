@@ -8,23 +8,23 @@
 <link rel="icon" href="assets/ip1.webp">
 <link rel="preload" as="image" href="assets/detail1-loop.webp" type="image/webp" fetchpriority="high" media="(prefers-reduced-motion: no-preference)">
 <link rel="stylesheet" href="site.css?v=20261230-site-sync">
-<link rel="stylesheet" href="experience.css?v=20261230-site-sync">
+<link rel="stylesheet" href="experience.css?v=aef509671092">
 <link rel="stylesheet" href="motion.css?v=20261230-site-sync">
 <link rel="stylesheet" href="opening.css">
 <link rel="stylesheet" href="labels.css">
 <link rel="stylesheet" href="market.css">
 <link rel="stylesheet" href="market-map.css">
-<link rel="stylesheet" href="personal-route.css">
+<link rel="stylesheet" href="personal-route.css?v=aef509671092">
 <link rel="stylesheet" href="reward.css">
 <link rel="stylesheet" href="finale.css?v=20261230-site-sync">
-<script src="site.js?v=20261230-site-sync" defer></script>
+<script src="site.js?v=aef509671092" defer></script>
 <script src="motion.js?v=20261230-site-sync" defer></script>
 <script src="market.js" defer></script>
 <script src="market-map.js" defer></script>
-<script src="personal-route.js" defer></script>
-<script src="medal-mesh.js" defer></script>
-<script src="route-medal.js" defer></script>
-<script src="reward.js" defer></script>
+<script src="personal-route.js?v=aef509671092" defer></script>
+<script src="medal-mesh.js?v=aef509671092" defer></script>
+<script src="route-medal.js?v=aef509671092" defer></script>
+<script src="reward.js?v=aef509671092" defer></script>
 <script src="finale.js?v=20261230-site-sync" defer></script>
 </head>
 <body>
@@ -137,7 +137,7 @@
   <header class="personal-header">
    <div>
     <h2 id="personal-route-title">个人运动<span>轨迹</span></h2>
-    <p>每完成一站，就盖一枚章。地图按你的打卡顺序连线。</p>
+    <p>按打卡顺序连线。同一站可以反复盖章，回到起点就能把路线合上。</p>
    </div>
    <div class="personal-modes" role="group" aria-label="选择打卡模式">
     <button type="button" data-route-mode="demo" aria-pressed="true">模拟打卡</button>
@@ -163,12 +163,12 @@
    <div class="passport">
     <div class="passport-heading">
      <h3>IP 集章册</h3>
-     <b class="passport-count" aria-label="已获印章数">0 <span>/ 8</span></b>
+     <b class="passport-count">0 <span>次打卡</span></b>
     </div>
-    <p class="passport-hint">任选一站盖章，用于汇报演示。</p>
+    <p class="passport-hint">点任意一站盖章，同一站可以盖多次。</p>
     <div class="passport-grid" role="group" aria-label="八站印章"></div>
     <div class="passport-controls">
-     <button class="btn black demo-play" type="button">播放示例</button>
+     <button class="btn black demo-play" type="button">播放闭环示例</button>
      <button class="demo-undo" type="button">撤销一步</button>
      <button class="demo-clear" type="button">清空模拟</button>
      <button class="btn black live-checkin" type="button" data-go="map" hidden>去现场打卡 <svg aria-hidden="true"><use href="#arrow"/></svg></button>
@@ -185,7 +185,7 @@
     <h2 id="reward-title">把路线做成<br><span>一枚奖牌</span></h2>
     <p class="reward-intro">走过的站点连成奖牌的轮廓，每一站的印章都留在上面。</p>
     <div class="reward-record">
-     <strong class="reward-mode">模拟记录</strong><b class="reward-count">0 / 8 站</b>
+     <strong class="reward-mode">模拟记录</strong><b class="reward-count">0 次打卡 · 0 站</b>
      <p class="reward-order" aria-live="polite"></p>
     </div>
     <div class="reward-actions">
@@ -194,7 +194,7 @@
      <button class="reward-replay" type="button" hidden>重看成形</button>
      <button class="reward-personal" type="button" hidden>看我的路线</button>
     </div>
-    <p class="reward-note">集 3 章领贴纸，5 章领徽章，8 章解锁专属奖牌和礼包。</p>
+    <p class="reward-note">打卡满 3 个不同站点领贴纸，满 5 站领徽章，集齐 8 站解锁专属奖牌和礼包。</p>
    </div>
    <div class="reward-showcase" aria-label="立体奖牌展台"></div>
   </div>

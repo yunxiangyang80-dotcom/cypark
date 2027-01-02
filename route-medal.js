@@ -59,7 +59,7 @@
   ctx.setLineDash([])
   ctx.restore()
 
-  mesh.points.forEach(({x,y,station},position)=>{
+  mesh.stamps.forEach(({x,y,station,position})=>{
    ctx.save()
    ctx.translate(x,y)
    if(!front)ctx.scale(-1,1)
@@ -95,7 +95,7 @@
    ctx.fillStyle='#fff8dd'
    ctx.textAlign='center'
    ctx.font='900 9px Arial'
-   ctx.fillText(position+1,0,3)
+   ctx.fillText(position,0,3,13)
    ctx.restore()
   })
  }
